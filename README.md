@@ -41,6 +41,14 @@ pnpm build
 
 Vercel usa `pnpm build` y publica `dist`.
 
+## Deploy
+
+Producción: [deckbound-game.vercel.app](https://deckbound-game.vercel.app)
+
+```bash
+vercel --prod
+```
+
 ## Estado
 
 La run completa ya es jugable: mapa ramificado de 9 pisos, combate con mazo como vida, recompensas después de cada combate, tienda con cartas, reliquias y curación, descanso, eventos con decisiones y jefe. El balance está en una primera pasada.

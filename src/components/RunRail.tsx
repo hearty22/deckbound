@@ -45,7 +45,10 @@ export function RunRail({ run, onChoose }: RunRailProps) {
     }))
 
   return (
-    <section className="flex max-h-[calc(100vh-6.5rem)] flex-col overflow-hidden rounded-xl border border-white/10 bg-black/25">
+    <section
+      aria-label="Mapa del acto"
+      className="flex max-h-[calc(100vh-6.5rem)] flex-col overflow-hidden rounded-xl border border-white/10 bg-black/25"
+    >
       <header className="flex shrink-0 items-center justify-between border-b border-white/10 px-3 py-2">
         <p className="font-pixel text-[9px] tracking-[0.25em] text-amber-200/70">MAPA</p>
         <span className="text-[10px] text-slate-500">
