@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import {
   createRng,
-  createStandardDeck,
+  createStarterDeck,
   evaluateHand,
   scoreHand,
   SUIT_SYMBOLS,
@@ -43,7 +43,7 @@ function App() {
 
   const demo = useMemo(() => {
     const rng = createRng(seed)
-    const deck = rng.shuffle(createStandardDeck())
+    const deck = rng.shuffle(createStarterDeck())
     const hand = deck.slice(0, 5)
     const result = evaluateHand(hand)
     const score = scoreHand(result, { weakSuit: 'spades' })
