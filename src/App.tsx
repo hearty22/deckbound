@@ -11,10 +11,12 @@ import {
   skipReward,
   startRoom,
   useRest,
+  type RunAction,
   type RunState,
 } from '@hearty22/deckbound-engine'
 
 import { CombatScreen } from './components/CombatScreen'
+import { LeaderboardOverlay } from './components/LeaderboardOverlay'
 import { MapStrip } from './components/MapStrip'
 import { RestScreen } from './components/RestScreen'
 import { ResultOverlay } from './components/ResultOverlay'
@@ -22,13 +24,16 @@ import { RewardScreen } from './components/RewardScreen'
 import { RoomIntro } from './components/RoomIntro'
 import { RunEndScreen } from './components/RunEndScreen'
 import { ShopScreen } from './components/ShopScreen'
+import { SubmitScore } from './components/SubmitScore'
 import { randomSeed } from './lib/seed'
 import type { CombatResult } from './lib/types'
 
 function App() {
   const [run, setRun] = useState<RunState>(() => createRun({ seed: randomSeed() }))
   const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [actions, setActions] = useState<RunAction[]>([])
   const [result, setResult] = useState<CombatResult | null>(null)
+  const [showLeaderboard, setShowLeaderboard] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const currentRoom = getCurrentRoom(run)
@@ -54,6 +59,10 @@ function App() {
     try {
       const before = run.currentCombat
       const next = playRunHand(run, selectedIds)
+      setActions((current) => [
+        ...current,
+        { type: 'play', cardIds: [...selectedIds] } satisfies RunAction,
+      ])
 
       if (!next.currentCombat) {
         const lastEvent = next.events.at(-1)
@@ -86,7 +95,12 @@ function App() {
     }
     setError(null)
     try {
-      setRun(discardRunCards(run, selectedIds))
+      const next = discardRunCards(run, selectedIds)
+      setActions((current) => [
+        ...current,
+        { type: 'discard', cardIds: [...selectedIds] } satisfies RunAction,
+      ])
+      setRun(next)
       setSelectedIds([])
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudieron descartar las cartas.')
@@ -101,6 +115,7 @@ function App() {
     try {
       const before = run.currentCombat
       const next = retreatRun(run)
+      setActions((current) => [...current, { type: 'retreat' } satisfies RunAction])
       setRun(next)
       setSelectedIds([])
       setResult({
@@ -116,7 +131,9 @@ function App() {
   function handleEnterRoom() {
     setError(null)
     try {
-      setRun(startRoom(run))
+      const next = startRoom(run)
+      setActions((current) => [...current, { type: 'enter' } satisfies RunAction])
+      setRun(next)
       setSelectedIds([])
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo entrar a la sala.')
@@ -126,7 +143,9 @@ function App() {
   function handleContinueRoom() {
     setError(null)
     try {
-      setRun(advanceRoom(run))
+      const next = advanceRoom(run)
+      setActions((current) => [...current, { type: 'advance' } satisfies RunAction])
+      setRun(next)
       setSelectedIds([])
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo avanzar.')
@@ -136,7 +155,9 @@ function App() {
   function handleBuy(itemId: string) {
     setError(null)
     try {
-      setRun(buyShopItem(run, itemId))
+      const next = buyShopItem(run, itemId)
+      setActions((current) => [...current, { type: 'buy', itemId } satisfies RunAction])
+      setRun(next)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo comprar el item.')
     }
@@ -145,7 +166,9 @@ function App() {
   function handleRest() {
     setError(null)
     try {
-      setRun(useRest(run))
+      const next = useRest(run)
+      setActions((current) => [...current, { type: 'rest' } satisfies RunAction])
+      setRun(next)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo descansar.')
     }
@@ -154,7 +177,9 @@ function App() {
   function handleClaimReward(rewardId: string) {
     setError(null)
     try {
-      setRun(claimReward(run, rewardId))
+      const next = claimReward(run, rewardId)
+      setActions((current) => [...current, { type: 'claim', rewardId } satisfies RunAction])
+      setRun(next)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo reclamar la recompensa.')
     }
@@ -163,7 +188,9 @@ function App() {
   function handleSkipReward() {
     setError(null)
     try {
-      setRun(skipReward(run))
+      const next = skipReward(run)
+      setActions((current) => [...current, { type: 'skip' } satisfies RunAction])
+      setRun(next)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo saltar la recompensa.')
     }
@@ -172,6 +199,7 @@ function App() {
   function handleNewRun() {
     setRun(createRun({ seed: randomSeed() }))
     setSelectedIds([])
+    setActions([])
     setResult(null)
     setError(null)
   }
@@ -202,6 +230,13 @@ function App() {
             </span>
             <button
               type="button"
+              onClick={() => setShowLeaderboard(true)}
+              className="rounded-full border border-amber-200/20 bg-amber-200/5 px-4 py-2 font-bold text-amber-200 transition hover:border-amber-200/50 hover:bg-amber-200/10"
+            >
+              Leaderboard
+            </button>
+            <button
+              type="button"
               onClick={handleNewRun}
               className="rounded-full border border-white/10 px-4 py-2 text-slate-300 transition hover:border-rose-300/40 hover:text-rose-200"
             >
@@ -222,7 +257,10 @@ function App() {
         )}
 
         {run.status !== 'active' ? (
-          <RunEndScreen run={run} onNewRun={handleNewRun} />
+          <div className="space-y-5">
+            <RunEndScreen run={run} onNewRun={handleNewRun} />
+            <SubmitScore run={run} actions={actions} />
+          </div>
         ) : run.currentCombat ? (
           <CombatScreen
             run={run}
@@ -249,7 +287,7 @@ function App() {
         )}
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-amber-100/15 pt-6 text-xs text-slate-500">
-          <p>Motor determinístico · Deckbound v0.3.1</p>
+          <p>Motor determinístico · Deckbound v0.4.0</p>
           <div className="flex gap-4">
             <a
               className="text-amber-200/70 hover:text-amber-100"
@@ -268,6 +306,7 @@ function App() {
       </div>
 
       {result && <ResultOverlay result={result} onContinue={() => setResult(null)} />}
+      {showLeaderboard && <LeaderboardOverlay onClose={() => setShowLeaderboard(false)} />}
     </main>
   )
 }

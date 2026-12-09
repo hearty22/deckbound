@@ -9,7 +9,7 @@ Cliente web de **Deckbound**, un roguelite de póker donde el mazo es tu vida.
 Este repo consume el motor compartido desde GitHub:
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.3.1"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.4.0"
 ```
 
 ## Stack
@@ -24,10 +24,11 @@ Este repo consume el motor compartido desde GitHub:
 
 ```bash
 pnpm install
+cp .env.example .env.local
 pnpm dev
 ```
 
-La app corre en `http://localhost:5173`.
+La app corre en `http://localhost:5173`. Para el leaderboard local, levantá la API en `http://localhost:3001` y dejá `VITE_API_URL` apuntando ahí.
 
 ## Build
 
@@ -44,6 +45,8 @@ Netlify usa `pnpm build` y publica `dist`.
 
 La run completa ya es jugable: mapa de 8 salas, combate con mazo como vida, recompensas después de cada combate, tienda con cartas, reliquias y curación, descanso y jefe. El balance está en una primera pasada.
 
+Al terminar, podés guardar el puntaje en el leaderboard. La API reproduce la run con el mismo motor antes de aceptarla.
+
 <p align="center">
   <img src="./docs/combat.png" alt="Pantalla de combate de Deckbound" width="360" />
   <img src="./docs/shop.png" alt="Tienda de Deckbound" width="360" />
@@ -59,6 +62,18 @@ La run completa ya es jugable: mapa de 8 salas, combate con mazo como vida, reco
 6. Elegí una recompensa después de ganar.
 7. Gastá fichas en la tienda o curate en el descanso.
 8. Avanzá hasta el jefe del acto.
+
+## Leaderboard
+
+La web envía `{ log, score }` a `POST /api/runs`. La API valida la versión del motor, reproduce la run y rechaza cualquier puntaje que no coincida.
+
+Variables:
+
+```bash
+VITE_API_URL=http://localhost:3001
+```
+
+En Netlify, `VITE_API_URL` se configura en las variables de entorno del sitio.
 
 ## Documentación
 
