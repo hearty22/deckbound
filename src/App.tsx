@@ -1,126 +1,223 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import {
-  createRng,
-  createStarterDeck,
-  evaluateHand,
-  scoreHand,
-  SUIT_SYMBOLS,
-  type Card,
+  advanceRoom,
+  createRun,
+  discardRunCards,
+  getCurrentRoom,
+  playRunHand,
+  retreatRun,
+  startRoom,
+  type RunState,
 } from '@hearty22/deckbound-engine'
 
-const SUIT_COLORS: Record<Card['suit'], string> = {
-  hearts: 'text-rose-300',
-  diamonds: 'text-orange-300',
-  clubs: 'text-emerald-300',
-  spades: 'text-slate-200',
-}
-
-const HAND_LABELS: Record<string, string> = {
-  'high-card': 'Carta alta',
-  pair: 'Par',
-  'two-pair': 'Doble par',
-  'three-of-a-kind': 'Trío',
-  straight: 'Escalera',
-  flush: 'Color',
-  'full-house': 'Full',
-  'four-of-a-kind': 'Póker',
-  'straight-flush': 'Escalera de color',
-}
-
-function CardView({ card }: { card: Card }) {
-  return (
-    <div
-      className={`flex h-28 w-20 flex-col justify-between rounded-lg border-2 border-amber-100/20 bg-[#151a21] p-3 shadow-xl shadow-black/40 ${SUIT_COLORS[card.suit]}`}
-    >
-      <span className="text-2xl font-bold">{card.rank}</span>
-      <span className="self-end text-3xl">{SUIT_SYMBOLS[card.suit]}</span>
-    </div>
-  )
-}
+import { CombatScreen } from './components/CombatScreen'
+import { MapStrip } from './components/MapStrip'
+import { ResultOverlay } from './components/ResultOverlay'
+import { RoomIntro } from './components/RoomIntro'
+import { RoomScreen } from './components/RoomScreen'
+import { RunEndScreen } from './components/RunEndScreen'
+import { randomSeed } from './lib/seed'
+import type { CombatResult } from './lib/types'
 
 function App() {
-  const [seed, setSeed] = useState('deckbound-demo')
+  const [run, setRun] = useState<RunState>(() => createRun({ seed: randomSeed() }))
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [result, setResult] = useState<CombatResult | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
-  const demo = useMemo(() => {
-    const rng = createRng(seed)
-    const deck = rng.shuffle(createStarterDeck())
-    const hand = deck.slice(0, 5)
-    const result = evaluateHand(hand)
-    const score = scoreHand(result, { weakSuit: 'spades' })
-    return { hand, result, score }
-  }, [seed])
+  const currentRoom = getCurrentRoom(run)
+
+  function handleToggleCard(id: string) {
+    setError(null)
+    setSelectedIds((current) => {
+      if (current.includes(id)) {
+        return current.filter((item) => item !== id)
+      }
+      if (current.length >= 5) {
+        return current
+      }
+      return [...current, id]
+    })
+  }
+
+  function handlePlay() {
+    if (!run.currentCombat) {
+      return
+    }
+    setError(null)
+    try {
+      const before = run.currentCombat
+      const next = playRunHand(run, selectedIds)
+
+      if (!next.currentCombat) {
+        const lastEvent = next.events.at(-1)
+        const kind: CombatResult['kind'] =
+          next.status === 'lost'
+            ? 'lost'
+            : next.status === 'won'
+              ? 'won'
+              : lastEvent?.type === 'combat-won'
+                ? 'won'
+                : 'retreated'
+        setResult({
+          kind,
+          enemyName: before.enemy.name,
+          reward: kind === 'won' ? before.enemy.rewardChips : 0,
+          actComplete: next.status === 'won',
+        })
+      }
+
+      setRun(next)
+      setSelectedIds([])
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo jugar la mano.')
+    }
+  }
+
+  function handleDiscard() {
+    if (!run.currentCombat) {
+      return
+    }
+    setError(null)
+    try {
+      setRun(discardRunCards(run, selectedIds))
+      setSelectedIds([])
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudieron descartar las cartas.')
+    }
+  }
+
+  function handleRetreat() {
+    if (!run.currentCombat) {
+      return
+    }
+    setError(null)
+    try {
+      const before = run.currentCombat
+      const next = retreatRun(run)
+      setRun(next)
+      setSelectedIds([])
+      setResult({
+        kind: next.status === 'lost' ? 'lost' : 'retreated',
+        enemyName: before.enemy.name,
+        reward: 0,
+      })
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo abandonar la mesa.')
+    }
+  }
+
+  function handleEnterRoom() {
+    setError(null)
+    try {
+      setRun(startRoom(run))
+      setSelectedIds([])
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo entrar a la sala.')
+    }
+  }
+
+  function handleContinueRoom() {
+    setError(null)
+    try {
+      setRun(advanceRoom(run))
+      setSelectedIds([])
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo avanzar.')
+    }
+  }
+
+  function handleNewRun() {
+    setRun(createRun({ seed: randomSeed() }))
+    setSelectedIds([])
+    setResult(null)
+    setError(null)
+  }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0b0d10] px-6 py-10 text-[#f5efe6]">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(190,30,45,0.35),transparent_45%),radial-gradient(circle_at_80%_100%,rgba(20,120,90,0.22),transparent_45%)]" />
-      <div className="relative mx-auto flex max-w-5xl flex-col gap-10">
-        <header className="flex flex-col gap-3 border-b border-amber-100/15 pb-6">
-          <p className="text-xs font-bold tracking-[0.35em] text-amber-200/70">POKER ROGUELITE</p>
-          <h1 className="text-6xl font-black tracking-tight text-[#f5efe6] sm:text-8xl">
-            DECK<span className="text-rose-500">BOUND</span>
-          </h1>
-          <p className="max-w-2xl text-lg text-slate-300">
-            El mazo es tu vida. Jugás manos para atacar, los enemigos descartan tus cartas y cada
-            sala cambia las reglas.
-          </p>
-        </header>
-
-        <section className="grid gap-6 rounded-2xl border border-amber-100/15 bg-black/30 p-6 shadow-2xl shadow-black/40 sm:p-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold tracking-[0.25em] text-amber-200/70">
-                MANO DE PRUEBA
-              </p>
-              <h2 className="mt-1 text-3xl font-bold">{HAND_LABELS[demo.result.rank]}</h2>
-            </div>
-            <div className="text-right">
-              <p className="text-xs font-bold tracking-[0.25em] text-amber-200/70">DAÑO</p>
-              <p className="text-4xl font-black text-rose-400">{demo.score.damage}</p>
-            </div>
+    <main className="relative min-h-screen overflow-hidden bg-[#0b0d10] px-4 py-8 text-[#f5efe6] sm:px-8">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(190,30,45,0.22),transparent_45%),radial-gradient(circle_at_85%_100%,rgba(20,120,90,0.16),transparent_45%)]" />
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-6">
+        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-amber-100/15 pb-6">
+          <div>
+            <p className="font-pixel text-[10px] tracking-[0.35em] text-amber-200/70">
+              POKER ROGUELITE
+            </p>
+            <h1 className="font-pixel mt-2 text-4xl leading-none text-[#f5efe6] sm:text-6xl">
+              DECK<span className="text-rose-500">BOUND</span>
+            </h1>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            {demo.hand.map((card) => (
-              <CardView key={card.id} card={card} />
-            ))}
-          </div>
-
-          <div className="grid gap-3 text-sm text-slate-300 sm:grid-cols-3">
-            <p>
-              <span className="text-slate-500">Chips</span> {demo.score.chips}
-            </p>
-            <p>
-              <span className="text-slate-500">Multiplicador</span> x{demo.score.mult}
-            </p>
-            <p>
-              <span className="text-slate-500">Debilidad</span> picas
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="rounded-full border border-white/10 px-4 py-2 text-slate-400">
+              seed <span className="font-mono text-slate-300">{run.seed}</span>
+            </span>
+            <span className="rounded-full border border-amber-200/20 bg-amber-200/5 px-4 py-2 font-bold text-amber-200">
+              {run.chips} fichas
+            </span>
+            <span className="rounded-full border border-white/10 px-4 py-2 text-slate-300">
+              {run.deck.length} cartas
+            </span>
             <button
               type="button"
-              onClick={() => setSeed(`hand-${Math.floor(Math.random() * 1_000_000)}`)}
-              className="rounded-full bg-rose-600 px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-rose-500"
+              onClick={handleNewRun}
+              className="rounded-full border border-white/10 px-4 py-2 text-slate-300 transition hover:border-rose-300/40 hover:text-rose-200"
             >
-              Nueva mano
+              Nueva run
             </button>
-            <p className="text-xs text-slate-500">
-              seed: <span className="font-mono text-slate-400">{seed}</span>
-            </p>
           </div>
-        </section>
+        </header>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-amber-100/15 pt-6 text-sm text-slate-500">
-          <p>Motor determinístico · Vite + React + TypeScript</p>
-          <a
-            className="text-amber-200/80 hover:text-amber-100"
-            href="https://github.com/hearty22/deckbound-engine"
+        <MapStrip run={run} />
+
+        {error && !run.currentCombat && (
+          <div
+            role="alert"
+            className="rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200"
           >
-            deckbound-engine ↗
-          </a>
+            {error}
+          </div>
+        )}
+
+        {run.status !== 'active' ? (
+          <RunEndScreen run={run} onNewRun={handleNewRun} />
+        ) : run.currentCombat ? (
+          <CombatScreen
+            run={run}
+            combat={run.currentCombat}
+            selectedIds={selectedIds}
+            onToggleCard={handleToggleCard}
+            onPlay={handlePlay}
+            onDiscard={handleDiscard}
+            onRetreat={handleRetreat}
+            error={error}
+          />
+        ) : currentRoom.type === 'shop' || currentRoom.type === 'rest' ? (
+          <RoomScreen room={currentRoom} onContinue={handleContinueRoom} />
+        ) : (
+          <RoomIntro room={currentRoom} onEnter={handleEnterRoom} />
+        )}
+
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-amber-100/15 pt-6 text-xs text-slate-500">
+          <p>Motor determinístico · Deckbound v0.2.0</p>
+          <div className="flex gap-4">
+            <a
+              className="text-amber-200/70 hover:text-amber-100"
+              href="https://github.com/hearty22/deckbound-engine"
+            >
+              Motor ↗
+            </a>
+            <a
+              className="text-amber-200/70 hover:text-amber-100"
+              href="https://github.com/hearty22/deckbound-docs"
+            >
+              Docs ↗
+            </a>
+          </div>
         </footer>
       </div>
+
+      {result && <ResultOverlay result={result} onContinue={() => setResult(null)} />}
     </main>
   )
 }

@@ -31,6 +31,7 @@ La app corre en `http://localhost:5173`.
 
 ```bash
 pnpm format:check
+pnpm typecheck
 pnpm lint
 pnpm build
 ```
@@ -39,7 +40,18 @@ Netlify usa `pnpm build` y publica `dist`.
 
 ## Estado
 
-La primera pantalla muestra una mano de prueba generada por el motor: cartas, mano detectada, chips, multiplicador y daño. La UI de combate, el mapa y la tienda vienen en las próximas fases.
+La pantalla de combate ya es jugable: mapa de 8 salas, enemigo con HP y debilidad, mano de cartas, selección, proyección de daño, descartes, retirada y resultado. La tienda y el descanso son placeholders hasta la próxima fase.
+
+<img src="./docs/combat.png" alt="Pantalla de combate de Deckbound" width="560" />
+
+### Cómo se juega
+
+1. Entrá a una sala.
+2. Elegí hasta cinco cartas de la mano.
+3. Jugá la mano para dañar al enemigo.
+4. Si el enemigo sobrevive, ataca y descarta cartas de tu mazo.
+5. Si el mazo se vacía, perdés.
+6. Ganá fichas y avanzá hasta el jefe del acto.
 
 ## Documentación
 
