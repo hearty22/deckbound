@@ -73,7 +73,7 @@ Variables:
 VITE_API_URL=http://localhost:3001
 ```
 
-En Netlify, `VITE_API_URL` se configura en las variables de entorno del sitio.
+En producción, `.env.production` apunta a `https://deckbound-api.vercel.app`. El workflow de deploy construye con ese valor.
 
 ## Documentación
 
