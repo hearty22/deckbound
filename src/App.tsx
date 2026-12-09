@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import {
   advanceRoom,
   buyShopItem,
@@ -9,15 +9,20 @@ import {
   discardRunCards,
   ENGINE_VERSION,
   getCurrentRoom,
+  playHand,
   playRunHand,
   retreatRun,
   skipReward,
   startRoom,
   useRest,
+  type CombatState,
   type RunAction,
   type RunState,
 } from '@hearty22/deckbound-engine'
 
+const CombatResolution = lazy(() =>
+  import('./components/CombatResolution').then((module) => ({ default: module.CombatResolution })),
+)
 import { CombatScreen } from './components/CombatScreen'
 import { EventScreen } from './components/EventScreen'
 import { LeaderboardOverlay } from './components/LeaderboardOverlay'
@@ -36,6 +41,12 @@ import type { CombatResult } from './lib/types'
 
 type MobileTab = 'mesa' | 'mapa' | 'registro'
 
+interface ResolutionState {
+  run: RunState
+  combat: CombatState
+  result: CombatResult
+}
+
 function App() {
   const [run, setRun] = useState<RunState>(() => createRun({ seed: randomSeed() }))
   const [selectedIds, setSelectedIds] = useState<string[]>([])
@@ -44,6 +55,8 @@ function App() {
   const [showLeaderboard, setShowLeaderboard] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [mobileTab, setMobileTab] = useState<MobileTab>('mesa')
+  const [resolution, setResolution] = useState<ResolutionState | null>(null)
+  const [locked, setLocked] = useState(false)
 
   const currentRoom = getCurrentRoom(run)
 
@@ -67,31 +80,37 @@ function App() {
     setError(null)
     try {
       const before = run.currentCombat
+      const preview = before ? playHand(before, selectedIds) : null
       const next = playRunHand(run, selectedIds)
       setActions((current) => [
         ...current,
         { type: 'play', cardIds: [...selectedIds] } satisfies RunAction,
       ])
 
-      if (!next.currentCombat) {
-        const lastEvent = next.events.at(-1)
+      if (!next.currentCombat && preview) {
         const actComplete = next.act > run.act
         const kind: CombatResult['kind'] =
-          next.status === 'lost'
+          preview.status === 'lost'
             ? 'lost'
-            : next.status === 'won' || actComplete || lastEvent?.type === 'combat-won'
+            : preview.status === 'won' || actComplete
               ? 'won'
               : 'retreated'
-        setResult({
-          kind,
-          enemyName: before.enemy.name,
-          reward: kind === 'won' ? before.enemy.rewardChips : 0,
-          actComplete,
+        setResolution({
+          run,
+          combat: preview,
+          result: {
+            kind,
+            enemyName: before.enemy.name,
+            reward: kind === 'won' ? before.enemy.rewardChips : 0,
+            actComplete,
+          },
         })
       }
 
       setRun(next)
       setSelectedIds([])
+      setLocked(true)
+      window.setTimeout(() => setLocked(false), 1900)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo jugar la mano.')
     }
@@ -233,6 +252,8 @@ function App() {
     setSelectedIds([])
     setActions([])
     setResult(null)
+    setResolution(null)
+    setLocked(false)
     setError(null)
     setMobileTab('mesa')
   }
@@ -301,7 +322,25 @@ function App() {
               </div>
             )}
 
-            {run.status !== 'active' ? (
+            {resolution ? (
+              <Suspense
+                fallback={
+                  <div className="flex h-[260px] items-center justify-center rounded-xl border border-white/10 bg-black/30 text-xs text-slate-500">
+                    Cargando resultado…
+                  </div>
+                }
+              >
+                <CombatResolution
+                  run={resolution.run}
+                  combat={resolution.combat}
+                  result={resolution.result}
+                  onDone={() => {
+                    setResult(resolution.result)
+                    setResolution(null)
+                  }}
+                />
+              </Suspense>
+            ) : run.status !== 'active' ? (
               <div className="space-y-3">
                 <RunEndScreen run={run} onNewRun={handleNewRun} />
                 <SubmitScore run={run} actions={actions} />
@@ -316,6 +355,7 @@ function App() {
                 onDiscard={handleDiscard}
                 onRetreat={handleRetreat}
                 error={error}
+                locked={locked}
               />
             ) : run.pendingReward ? (
               <RewardScreen

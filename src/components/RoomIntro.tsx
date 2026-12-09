@@ -8,7 +8,7 @@ interface RoomIntroProps {
 }
 
 export function RoomIntro({ room, onEnter }: RoomIntroProps) {
-  const enemy = room.enemyId ? getEnemy(room.enemyId) : null
+  const enemy = room.enemy ?? (room.enemyId ? getEnemy(room.enemyId) : null)
   const event = room.type === 'event' && room.eventId ? getEvent(room.eventId) : null
 
   return (

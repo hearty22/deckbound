@@ -10,8 +10,8 @@ import {
 import { ROOM_ICONS, ROOM_LABELS, SUIT_NAMES } from '../lib/labels'
 
 function describeRoom(room: Room): string {
-  if (room.enemyId) {
-    const enemy = getEnemy(room.enemyId)
+  if (room.enemyId || room.enemy) {
+    const enemy = room.enemy ?? getEnemy(room.enemyId!)
     return `${enemy.name} · ${enemy.maxHp} HP · débil a ${SUIT_NAMES[enemy.weakSuit]} ${
       SUIT_SYMBOLS[enemy.weakSuit]
     } · +${enemy.rewardChips} fichas`

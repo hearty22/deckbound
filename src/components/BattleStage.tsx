@@ -59,19 +59,19 @@ function PlayerModel({ animation }: { animation: Animation }) {
 
   return (
     <group ref={ref} position={[-0.45, 0, 0.95]} rotation={[0, Math.PI - 0.45, 0]} scale={1.18}>
-      <mesh position={[-0.17, 0.32, 0]} castShadow>
+      <mesh position={[-0.17, 0.32, 0]}>
         <boxGeometry args={[0.18, 0.64, 0.22]} />
         <meshStandardMaterial color="#2b2118" roughness={0.8} />
       </mesh>
-      <mesh position={[0.17, 0.32, 0]} castShadow>
+      <mesh position={[0.17, 0.32, 0]}>
         <boxGeometry args={[0.18, 0.64, 0.22]} />
         <meshStandardMaterial color="#2b2118" roughness={0.8} />
       </mesh>
-      <mesh position={[0, 0.98, 0]} castShadow>
+      <mesh position={[0, 0.98, 0]}>
         <boxGeometry args={[0.64, 0.9, 0.34]} />
         <meshStandardMaterial color={coat} roughness={0.65} />
       </mesh>
-      <mesh position={[0, 0.94, -0.2]} castShadow>
+      <mesh position={[0, 0.94, -0.2]}>
         <boxGeometry args={[0.5, 0.78, 0.08]} />
         <meshStandardMaterial color={flash ? '#7f1d1d' : '#2b2118'} roughness={0.75} />
       </mesh>
@@ -79,15 +79,15 @@ function PlayerModel({ animation }: { animation: Animation }) {
         <boxGeometry args={[0.24, 0.56, 0.02]} />
         <meshStandardMaterial color={shirt} roughness={0.7} />
       </mesh>
-      <mesh position={[-0.4, 1.02, 0]} rotation={[0, 0, -0.3]} castShadow>
+      <mesh position={[-0.4, 1.02, 0]} rotation={[0, 0, -0.3]}>
         <boxGeometry args={[0.16, 0.68, 0.18]} />
         <meshStandardMaterial color={coat} roughness={0.7} />
       </mesh>
-      <mesh position={[0.4, 1.02, 0]} rotation={[0, 0, 0.3]} castShadow>
+      <mesh position={[0.4, 1.02, 0]} rotation={[0, 0, 0.3]}>
         <boxGeometry args={[0.16, 0.68, 0.18]} />
         <meshStandardMaterial color={coat} roughness={0.7} />
       </mesh>
-      <mesh position={[0, 1.58, 0]} castShadow>
+      <mesh position={[0, 1.58, 0]}>
         <sphereGeometry args={[0.26, 24, 24]} />
         <meshStandardMaterial color={skin} roughness={0.65} />
       </mesh>
@@ -99,11 +99,11 @@ function PlayerModel({ animation }: { animation: Animation }) {
         <cylinderGeometry args={[0.2, 0.26, 0.08, 24]} />
         <meshStandardMaterial color="#7f1d1d" roughness={0.55} />
       </mesh>
-      <mesh position={[0.48, 0.86, 0.1]} rotation={[0, 0, -0.2]} castShadow>
+      <mesh position={[0.48, 0.86, 0.1]} rotation={[0, 0, -0.2]}>
         <boxGeometry args={[0.17, 0.26, 0.02]} />
         <meshStandardMaterial color="#f5efe6" />
       </mesh>
-      <mesh position={[0.56, 0.92, 0.12]} rotation={[0, 0, 0.25]} castShadow>
+      <mesh position={[0.56, 0.92, 0.12]} rotation={[0, 0, 0.25]}>
         <boxGeometry args={[0.17, 0.26, 0.02]} />
         <meshStandardMaterial color="#e11d48" />
       </mesh>
@@ -153,15 +153,15 @@ function BossModel({
 
   return (
     <group ref={ref} position={[0.55, 0, -1.95]} rotation={[0, 0.35, 0]} scale={1.45}>
-      <mesh position={[-0.22, 0.34, 0]} castShadow>
+      <mesh position={[-0.22, 0.34, 0]}>
         <boxGeometry args={[0.22, 0.68, 0.26]} />
         <meshStandardMaterial color={dark} roughness={0.8} />
       </mesh>
-      <mesh position={[0.22, 0.34, 0]} castShadow>
+      <mesh position={[0.22, 0.34, 0]}>
         <boxGeometry args={[0.22, 0.68, 0.26]} />
         <meshStandardMaterial color={dark} roughness={0.8} />
       </mesh>
-      <mesh position={[0, 1.03, 0]} castShadow>
+      <mesh position={[0, 1.03, 0]}>
         <boxGeometry args={[0.78, 1.02, 0.42]} />
         <meshStandardMaterial
           color={body}
@@ -170,19 +170,19 @@ function BossModel({
           roughness={0.55}
         />
       </mesh>
-      <mesh position={[0, 1.16, -0.28]} castShadow>
+      <mesh position={[0, 1.16, -0.28]}>
         <boxGeometry args={[0.92, 0.9, 0.08]} />
         <meshStandardMaterial color={flash ? '#7f1d1d' : '#450a0a'} roughness={0.75} />
       </mesh>
-      <mesh position={[-0.55, 1.08, 0]} rotation={[0, 0, -0.2]} castShadow>
+      <mesh position={[-0.55, 1.08, 0]} rotation={[0, 0, -0.2]}>
         <boxGeometry args={[0.2, 0.8, 0.22]} />
         <meshStandardMaterial color={body} roughness={0.7} />
       </mesh>
-      <mesh position={[0.55, 1.08, 0]} rotation={[0, 0, 0.2]} castShadow>
+      <mesh position={[0.55, 1.08, 0]} rotation={[0, 0, 0.2]}>
         <boxGeometry args={[0.2, 0.8, 0.22]} />
         <meshStandardMaterial color={body} roughness={0.7} />
       </mesh>
-      <mesh position={[0, 1.76, 0]} castShadow>
+      <mesh position={[0, 1.76, 0]}>
         <boxGeometry args={[0.52, 0.44, 0.38]} />
         <meshStandardMaterial
           color={body}
@@ -258,7 +258,7 @@ function BossModel({
 function OfficeProps({ accent }: { accent: string }) {
   return (
     <>
-      <mesh position={[-2.15, 0.32, -1.9]} castShadow receiveShadow>
+      <mesh position={[-2.15, 0.32, -1.9]}>
         <boxGeometry args={[1.4, 0.12, 0.7]} />
         <meshStandardMaterial color="#3a404a" roughness={0.8} />
       </mesh>
@@ -266,7 +266,7 @@ function OfficeProps({ accent }: { accent: string }) {
         <boxGeometry args={[0.5, 0.35, 0.05]} />
         <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={0.5} />
       </mesh>
-      <mesh position={[2.2, 0.32, -2.2]} castShadow receiveShadow>
+      <mesh position={[2.2, 0.32, -2.2]}>
         <boxGeometry args={[1.2, 0.12, 0.7]} />
         <meshStandardMaterial color="#3a404a" roughness={0.8} />
       </mesh>
@@ -281,7 +281,7 @@ function OfficeProps({ accent }: { accent: string }) {
 function CasinoProps({ accent }: { accent: string }) {
   return (
     <>
-      <mesh position={[-2.25, 0.55, -2.15]} castShadow>
+      <mesh position={[-2.25, 0.55, -2.15]}>
         <boxGeometry args={[0.6, 1.1, 0.55]} />
         <meshStandardMaterial color="#3b0d17" roughness={0.6} />
       </mesh>
@@ -289,7 +289,7 @@ function CasinoProps({ accent }: { accent: string }) {
         <boxGeometry args={[0.55, 0.25, 0.5]} />
         <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={0.6} />
       </mesh>
-      <mesh position={[2.3, 0.55, -2.3]} castShadow>
+      <mesh position={[2.3, 0.55, -2.3]}>
         <boxGeometry args={[0.6, 1.1, 0.55]} />
         <meshStandardMaterial color="#3b0d17" roughness={0.6} />
       </mesh>
@@ -305,7 +305,7 @@ function ServerProps({ accent }: { accent: string }) {
   return (
     <>
       {[-2.25, -1.85, 2.0, 2.4].map((x) => (
-        <mesh key={x} position={[x, 0.95, -2.3]} castShadow>
+        <mesh key={x} position={[x, 0.95, -2.3]}>
           <boxGeometry args={[0.35, 1.9, 0.6]} />
           <meshStandardMaterial color="#0f172a" roughness={0.7} />
         </mesh>
@@ -323,7 +323,7 @@ function ServerProps({ accent }: { accent: string }) {
 function VaultProps({ accent }: { accent: string }) {
   return (
     <>
-      <mesh position={[0, 1.35, -3.2]} castShadow>
+      <mesh position={[0, 1.35, -3.2]}>
         <cylinderGeometry args={[0.85, 0.85, 0.35, 32]} />
         <meshStandardMaterial color="#2b2b2b" metalness={0.6} roughness={0.4} />
       </mesh>
@@ -332,7 +332,7 @@ function VaultProps({ accent }: { accent: string }) {
         <meshStandardMaterial color={accent} metalness={0.7} roughness={0.3} />
       </mesh>
       {[-1.9, 1.9].map((x) => (
-        <mesh key={x} position={[x, 0.18, -2.1]} castShadow>
+        <mesh key={x} position={[x, 0.18, -2.1]}>
           <boxGeometry args={[0.7, 0.3, 0.4]} />
           <meshStandardMaterial color={accent} metalness={0.7} roughness={0.25} />
         </mesh>
@@ -344,12 +344,12 @@ function VaultProps({ accent }: { accent: string }) {
 function BoardroomProps({ accent }: { accent: string }) {
   return (
     <>
-      <mesh position={[0, 0.4, -2.9]} castShadow receiveShadow>
+      <mesh position={[0, 0.4, -2.9]}>
         <boxGeometry args={[2.8, 0.15, 0.8]} />
         <meshStandardMaterial color="#3f2a1d" roughness={0.6} />
       </mesh>
       {[-1.0, 0, 1.0].map((x) => (
-        <mesh key={x} position={[x, 0.22, -2.9]} castShadow>
+        <mesh key={x} position={[x, 0.22, -2.9]}>
           <boxGeometry args={[0.35, 0.45, 0.35]} />
           <meshStandardMaterial color="#1f2937" roughness={0.8} />
         </mesh>
@@ -366,7 +366,7 @@ function RooftopProps({ accent }: { accent: string }) {
   return (
     <>
       {[-2.6, -1.7, 1.8, 2.7].map((x, index) => (
-        <mesh key={x} position={[x, 0.6 + index * 0.25, -3.1]} castShadow>
+        <mesh key={x} position={[x, 0.6 + index * 0.25, -3.1]}>
           <boxGeometry args={[0.6, 1.2 + index * 0.5, 0.6]} />
           <meshStandardMaterial color="#1f2937" roughness={0.8} />
         </mesh>
@@ -383,7 +383,7 @@ function AuditProps({ accent }: { accent: string }) {
   return (
     <>
       {[-2.3, 2.3].map((x) => (
-        <mesh key={x} position={[x, 0.8, -2.5]} castShadow>
+        <mesh key={x} position={[x, 0.8, -2.5]}>
           <boxGeometry args={[0.7, 1.6, 0.6]} />
           <meshStandardMaterial color="#262626" roughness={0.8} />
         </mesh>
@@ -422,18 +422,11 @@ function Arena({ theme }: { theme: ArenaTheme }) {
     <>
       <fog attach="fog" args={[theme.fog, 5, 11]} />
       <ambientLight intensity={1.1} />
-      <directionalLight
-        position={[2.5, 5, 3]}
-        intensity={2.4}
-        color={theme.light}
-        castShadow
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
-      />
+      <directionalLight position={[2.5, 5, 3]} intensity={2.4} color={theme.light} />
       <pointLight position={[-2, 1.6, 2]} intensity={20} color={theme.accent} distance={6} />
       <pointLight position={[2, 1.2, 1]} intensity={12} color={theme.light} distance={5} />
 
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
         <circleGeometry args={[3.2, 64]} />
         <meshStandardMaterial color={theme.floor} roughness={0.88} metalness={0.12} />
       </mesh>
@@ -449,6 +442,14 @@ function Arena({ theme }: { theme: ArenaTheme }) {
         <ringGeometry args={[2.75, 2.78, 64]} />
         <meshStandardMaterial color={theme.floorAccent} transparent opacity={0.3} />
       </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-0.45, 0.012, 0.95]}>
+        <circleGeometry args={[0.55, 32]} />
+        <meshBasicMaterial color="#000000" transparent opacity={0.35} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.55, 0.012, -1.95]}>
+        <circleGeometry args={[0.7, 32]} />
+        <meshBasicMaterial color="#000000" transparent opacity={0.4} />
+      </mesh>
       <ArenaProps theme={theme} />
     </>
   )
@@ -458,7 +459,7 @@ function useAnimation(combat: CombatState) {
   const [playerAnimation, setPlayerAnimation] = useState<Animation>(null)
   const [bossAnimation, setBossAnimation] = useState<Animation>(null)
   const [damage, setDamage] = useState<{ value: number; key: number } | null>(null)
-  const seen = useRef(combat.events.length)
+  const seen = useRef(0)
 
   useEffect(() => {
     const fresh = combat.events.slice(seen.current)
@@ -480,45 +481,45 @@ function useAnimation(combat: CombatState) {
       setPlayerAnimation('attack')
       setBossAnimation('hit')
       setDamage({ value: hand.score.damage, key: Date.now() })
-      later(360, () => {
+      later(720, () => {
         setPlayerAnimation(null)
         setBossAnimation(null)
       })
     }
 
     if (enemy) {
-      later(hand ? 380 : 0, () => {
+      later(hand ? 900 : 0, () => {
         setPlayerAnimation('hit')
         setBossAnimation('attack')
       })
-      later(hand ? 900 : 520, () => {
+      later(hand ? 1650 : 760, () => {
         setPlayerAnimation(null)
         setBossAnimation(null)
       })
     }
 
     if (phase) {
-      later(hand ? 420 : 0, () => setBossAnimation('phase'))
-      later(hand ? 1100 : 700, () => setBossAnimation(null))
+      later(hand ? 1700 : 0, () => setBossAnimation('phase'))
+      later(hand ? 2400 : 900, () => setBossAnimation(null))
     }
 
     if (won) {
-      later(hand ? 700 : 0, () => {
+      later(hand ? 1100 : 0, () => {
         setPlayerAnimation(null)
         setBossAnimation('defeat')
       })
-      later(1500, () => setBossAnimation(null))
+      later(2300, () => setBossAnimation(null))
     }
 
     if (lost) {
-      later(0, () => {
+      later(hand ? 1100 : 0, () => {
         setPlayerAnimation('defeat')
         setBossAnimation(null)
       })
-      later(1400, () => setPlayerAnimation(null))
+      later(2300, () => setPlayerAnimation(null))
     }
 
-    later(760, () => setDamage(null))
+    later(950, () => setDamage(null))
     return () => timers.forEach((timer) => window.clearTimeout(timer))
   }, [combat.events.length])
 
@@ -535,12 +536,26 @@ export function BattleStage({ run, combat }: { run: RunState; combat: CombatStat
     const canvas = document.createElement('canvas')
     return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
   })
+  const [contextLost, setContextLost] = useState(false)
+  const [canvasKey, setCanvasKey] = useState(0)
   const { playerAnimation, bossAnimation, damage } = useAnimation(combat)
   const theme = useMemo(
     () => phaseTheme(arenaTheme(run.act, combat.enemy.archetype), combat.phase),
     [run.act, combat.enemy.archetype, combat.phase],
   )
   const modifiers = combat.modifiers.map((id) => BOSS_MODIFIERS[id as BossModifierId])
+
+  function handleCreated({ gl }: { gl: THREE.WebGLRenderer }) {
+    const canvas = gl.domElement
+    canvas.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault()
+      setContextLost(true)
+    })
+    canvas.addEventListener('webglcontextrestored', () => {
+      setContextLost(false)
+      setCanvasKey((key) => key + 1)
+    })
+  }
 
   return (
     <section className="overflow-hidden rounded-xl border border-white/10 bg-black/30">
@@ -608,11 +623,12 @@ export function BattleStage({ run, combat }: { run: RunState; combat: CombatStat
       <div className={`relative ${playerAnimation === 'hit' ? 'stage-hit' : ''}`}>
         {webgl ? (
           <Canvas
-            shadows
-            dpr={[1, 1.5]}
+            key={canvasKey}
+            dpr={[1, 1.25]}
             camera={{ position: [1.5, 1.75, 4.2], fov: 38 }}
-            gl={{ antialias: true, alpha: true }}
+            gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}
             className="h-[250px] w-full sm:h-[320px]"
+            onCreated={handleCreated}
           >
             <CameraRig />
             <Arena theme={theme} />
@@ -627,6 +643,25 @@ export function BattleStage({ run, combat }: { run: RunState; combat: CombatStat
         ) : (
           <div className="flex h-[250px] items-center justify-center text-5xl text-rose-300/70 sm:h-[320px]">
             {SUIT_SYMBOLS[combat.enemy.weakSuit]}
+          </div>
+        )}
+
+        {contextLost && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#0b0d10]/90 px-4 text-center">
+            <p className="text-sm font-bold text-slate-200">El render 3D se pausó</p>
+            <p className="text-[11px] text-slate-400">
+              El combate sigue funcionando. Podés reintentar la escena.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setContextLost(false)
+                setCanvasKey((key) => key + 1)
+              }}
+              className="mt-1 rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-amber-200"
+            >
+              Reintentar 3D
+            </button>
           </div>
         )}
 

@@ -25,6 +25,7 @@ interface CombatScreenProps {
   onDiscard: () => void
   onRetreat: () => void
   error: string | null
+  locked?: boolean
 }
 
 export function CombatScreen({
@@ -36,6 +37,7 @@ export function CombatScreen({
   onDiscard,
   onRetreat,
   error,
+  locked = false,
 }: CombatScreenProps) {
   const selectedCards = combat.hand.filter((card) => selectedIds.includes(card.id))
   let preview: { hand: HandResult; score: ScoreResult } | null = null
@@ -135,7 +137,7 @@ export function CombatScreen({
           <button
             type="button"
             onClick={onPlay}
-            disabled={selectedCards.length === 0 || combat.handsLeft === 0}
+            disabled={locked || selectedCards.length === 0 || combat.handsLeft === 0}
             className="rounded-full bg-amber-300 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Jugar mano
@@ -143,7 +145,7 @@ export function CombatScreen({
           <button
             type="button"
             onClick={onDiscard}
-            disabled={selectedCards.length === 0 || combat.discardsLeft === 0}
+            disabled={locked || selectedCards.length === 0 || combat.discardsLeft === 0}
             className="rounded-full border border-white/15 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-200 transition hover:border-white/35 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Descartar
@@ -151,6 +153,7 @@ export function CombatScreen({
           <button
             type="button"
             onClick={onRetreat}
+            disabled={locked}
             className="rounded-full border border-rose-400/30 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-rose-200 transition hover:border-rose-300/60 hover:bg-rose-400/10"
           >
             Retirarse
