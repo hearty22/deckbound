@@ -21,17 +21,20 @@ import {
 import { CombatScreen } from './components/CombatScreen'
 import { EventScreen } from './components/EventScreen'
 import { LeaderboardOverlay } from './components/LeaderboardOverlay'
-import { MapStrip } from './components/MapStrip'
 import { RestScreen } from './components/RestScreen'
 import { ResultOverlay } from './components/ResultOverlay'
 import { RewardScreen } from './components/RewardScreen'
 import { RoomChoice } from './components/RoomChoice'
 import { RoomIntro } from './components/RoomIntro'
+import { RunRail } from './components/RunRail'
+import { RunSidebar } from './components/RunSidebar'
 import { RunEndScreen } from './components/RunEndScreen'
 import { ShopScreen } from './components/ShopScreen'
 import { SubmitScore } from './components/SubmitScore'
 import { randomSeed } from './lib/seed'
 import type { CombatResult } from './lib/types'
+
+type MobileTab = 'mesa' | 'mapa' | 'registro'
 
 function App() {
   const [run, setRun] = useState<RunState>(() => createRun({ seed: randomSeed() }))
@@ -40,6 +43,7 @@ function App() {
   const [result, setResult] = useState<CombatResult | null>(null)
   const [showLeaderboard, setShowLeaderboard] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [mobileTab, setMobileTab] = useState<MobileTab>('mesa')
 
   const currentRoom = getCurrentRoom(run)
 
@@ -152,6 +156,7 @@ function App() {
       setActions((current) => [...current, { type: 'choose', roomId } satisfies RunAction])
       setRun(next)
       setSelectedIds([])
+      setMobileTab('mesa')
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo elegir la sala.')
     }
@@ -230,97 +235,118 @@ function App() {
     setActions([])
     setResult(null)
     setError(null)
+    setMobileTab('mesa')
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0b0d10] px-4 py-8 text-[#f5efe6] sm:px-8">
+    <main className="relative min-h-screen overflow-hidden bg-[#0b0d10] px-2 py-3 text-[#f5efe6] sm:px-4 sm:py-4">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(190,30,45,0.22),transparent_45%),radial-gradient(circle_at_85%_100%,rgba(20,120,90,0.16),transparent_45%)]" />
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-6">
-        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-amber-100/15 pb-6">
-          <div>
-            <p className="font-pixel text-[10px] tracking-[0.35em] text-amber-200/70">
+      <div className="relative mx-auto flex min-h-screen max-w-[1500px] flex-col gap-3 pb-20 lg:pb-0">
+        <header className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-amber-100/15 pb-2">
+          <div className="flex items-baseline gap-2">
+            <p className="font-pixel text-[7px] tracking-[0.3em] text-amber-200/60">
               POKER ROGUELITE
             </p>
-            <h1 className="font-pixel mt-2 text-4xl leading-none text-[#f5efe6] sm:text-6xl">
+            <h1 className="font-pixel py-0.5 text-2xl leading-tight text-[#f5efe6] sm:text-3xl">
               DECK<span className="text-rose-500">BOUND</span>
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="rounded-full border border-white/10 px-4 py-2 text-slate-400">
-              seed <span className="font-mono text-slate-300">{run.seed}</span>
+          <div className="flex flex-wrap items-center gap-1 text-[10px] text-slate-400">
+            <span className="hidden max-w-[11rem] items-center gap-1 truncate rounded-full border border-white/10 px-2 py-0.5 sm:inline-flex">
+              seed <span className="truncate font-mono text-slate-300">{run.seed}</span>
             </span>
-            <span className="rounded-full border border-amber-200/20 bg-amber-200/5 px-4 py-2 font-bold text-amber-200">
+            <span className="rounded-full border border-amber-200/20 bg-amber-200/5 px-2 py-0.5 font-bold text-amber-200">
               {run.chips} fichas
             </span>
-            <span className="rounded-full border border-white/10 px-4 py-2 text-slate-300">
+            <span className="rounded-full border border-white/10 px-2 py-0.5">
               {run.deck.length} cartas
             </span>
+            <span className="rounded-full border border-white/10 px-2 py-0.5">
+              P{(currentRoom.row ?? 0) + 1}
+            </span>
+          </div>
+
+          <div className="ml-auto flex items-center gap-1 text-[10px]">
             <button
               type="button"
               onClick={() => setShowLeaderboard(true)}
-              className="rounded-full border border-amber-200/20 bg-amber-200/5 px-4 py-2 font-bold text-amber-200 transition hover:border-amber-200/50 hover:bg-amber-200/10"
+              className="rounded-full border border-amber-200/20 bg-amber-200/5 px-2.5 py-1 font-bold text-amber-200 transition hover:border-amber-200/50 hover:bg-amber-200/10"
             >
               Leaderboard
             </button>
             <button
               type="button"
               onClick={handleNewRun}
-              className="rounded-full border border-white/10 px-4 py-2 text-slate-300 transition hover:border-rose-300/40 hover:text-rose-200"
+              className="rounded-full border border-white/10 px-2.5 py-1 text-slate-300 transition hover:border-rose-300/40 hover:text-rose-200"
             >
               Nueva run
             </button>
           </div>
         </header>
 
-        <MapStrip run={run} onChoose={handleChooseRoom} />
-
-        {error && !run.currentCombat && (
-          <div
-            role="alert"
-            className="rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200"
+        <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[230px_minmax(0,1fr)_280px] xl:grid-cols-[250px_minmax(0,1fr)_300px]">
+          <aside
+            className={`${mobileTab === 'mapa' ? 'block' : 'hidden'} min-w-0 lg:sticky lg:top-3 lg:block lg:self-start`}
           >
-            {error}
-          </div>
-        )}
+            <RunRail run={run} onChoose={handleChooseRoom} />
+          </aside>
 
-        {run.status !== 'active' ? (
-          <div className="space-y-5">
-            <RunEndScreen run={run} onNewRun={handleNewRun} />
-            <SubmitScore run={run} actions={actions} />
-          </div>
-        ) : run.currentCombat ? (
-          <CombatScreen
-            run={run}
-            combat={run.currentCombat}
-            selectedIds={selectedIds}
-            onToggleCard={handleToggleCard}
-            onPlay={handlePlay}
-            onDiscard={handleDiscard}
-            onRetreat={handleRetreat}
-            error={error}
-          />
-        ) : run.pendingReward ? (
-          <RewardScreen
-            rewards={run.pendingReward}
-            onClaim={handleClaimReward}
-            onSkip={handleSkipReward}
-          />
-        ) : run.currentEvent ? (
-          <EventScreen run={run} onChoose={handleEventOption} onContinue={handleContinueRoom} />
-        ) : run.pendingChoice ? (
-          <RoomChoice run={run} onChoose={handleChooseRoom} />
-        ) : run.shop ? (
-          <ShopScreen run={run} onBuy={handleBuy} onContinue={handleContinueRoom} />
-        ) : currentRoom.type === 'rest' && run.roomEntered ? (
-          <RestScreen run={run} onRest={handleRest} onContinue={handleContinueRoom} />
-        ) : (
-          <RoomIntro room={currentRoom} onEnter={handleEnterRoom} />
-        )}
+          <section className={`${mobileTab === 'mesa' ? 'block' : 'hidden'} min-w-0 lg:block`}>
+            {error && !run.currentCombat && (
+              <div
+                role="alert"
+                className="mb-3 rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 py-2 text-xs text-rose-200"
+              >
+                {error}
+              </div>
+            )}
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-amber-100/15 pt-6 text-xs text-slate-500">
+            {run.status !== 'active' ? (
+              <div className="space-y-3">
+                <RunEndScreen run={run} onNewRun={handleNewRun} />
+                <SubmitScore run={run} actions={actions} />
+              </div>
+            ) : run.currentCombat ? (
+              <CombatScreen
+                run={run}
+                combat={run.currentCombat}
+                selectedIds={selectedIds}
+                onToggleCard={handleToggleCard}
+                onPlay={handlePlay}
+                onDiscard={handleDiscard}
+                onRetreat={handleRetreat}
+                error={error}
+              />
+            ) : run.pendingReward ? (
+              <RewardScreen
+                rewards={run.pendingReward}
+                onClaim={handleClaimReward}
+                onSkip={handleSkipReward}
+              />
+            ) : run.currentEvent ? (
+              <EventScreen run={run} onChoose={handleEventOption} onContinue={handleContinueRoom} />
+            ) : run.pendingChoice ? (
+              <RoomChoice run={run} onChoose={handleChooseRoom} />
+            ) : run.shop ? (
+              <ShopScreen run={run} onBuy={handleBuy} onContinue={handleContinueRoom} />
+            ) : currentRoom.type === 'rest' && run.roomEntered ? (
+              <RestScreen run={run} onRest={handleRest} onContinue={handleContinueRoom} />
+            ) : (
+              <RoomIntro room={currentRoom} onEnter={handleEnterRoom} />
+            )}
+          </section>
+
+          <aside
+            className={`${mobileTab === 'registro' ? 'block' : 'hidden'} min-w-0 lg:sticky lg:top-3 lg:block lg:self-start`}
+          >
+            <RunSidebar run={run} />
+          </aside>
+        </div>
+
+        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-amber-100/15 pt-2 text-[10px] text-slate-500">
           <p>Motor determinístico · Deckbound v{ENGINE_VERSION}</p>
-          <div className="flex gap-4">
+          <div className="flex gap-3">
             <a
               className="text-amber-200/70 hover:text-amber-100"
               href="https://github.com/hearty22/deckbound-engine"
@@ -335,6 +361,27 @@ function App() {
             </a>
           </div>
         </footer>
+
+        <nav
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-white/10 bg-[#0b0d10]/95 px-1 pb-1 backdrop-blur lg:hidden"
+          aria-label="Navegación del juego"
+        >
+          {(['mesa', 'mapa', 'registro'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setMobileTab(tab)}
+              aria-current={mobileTab === tab ? 'page' : undefined}
+              className={`rounded-md px-2 py-2 font-pixel text-[9px] tracking-[0.2em] transition ${
+                mobileTab === tab
+                  ? 'bg-amber-300/10 text-amber-200'
+                  : 'text-slate-500 hover:text-slate-300'
+              }`}
+            >
+              {tab === 'mesa' ? 'MESA' : tab === 'mapa' ? 'MAPA' : 'REGISTRO'}
+            </button>
+          ))}
+        </nav>
       </div>
 
       {result && <ResultOverlay result={result} onContinue={() => setResult(null)} />}

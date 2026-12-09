@@ -14,11 +14,11 @@ export function ShopScreen({ run, onBuy, onContinue }: ShopScreenProps) {
   const items = run.shop ?? []
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-black/30 p-6 sm:p-8">
+    <section className="rounded-xl border border-white/10 bg-black/30 p-4">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-pixel text-[10px] tracking-[0.2em] text-amber-200/70">TIENDA</p>
-          <h2 className="mt-1 text-4xl font-black">{room.name}</h2>
+          <h2 className="mt-0.5 text-3xl font-black">{room.name}</h2>
           <p className="mt-2 text-sm text-slate-400">
             Comprá cartas, reliquias o un vendaje. El inventario es fijo para esta sala.
           </p>
@@ -28,17 +28,17 @@ export function ShopScreen({ run, onBuy, onContinue }: ShopScreenProps) {
         </p>
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {items.map((item) => {
           const affordable = run.chips >= item.price
           return (
             <article
               key={item.id}
-              className={`flex gap-4 rounded-2xl border p-4 ${
+              className={`flex gap-3 rounded-xl border p-3 ${
                 item.sold ? 'border-white/5 bg-black/20 opacity-50' : 'border-white/10 bg-black/25'
               }`}
             >
-              <div className="flex h-24 w-16 shrink-0 items-center justify-center">
+              <div className="flex h-20 w-14 shrink-0 items-center justify-center">
                 {item.kind === 'card' && item.card ? (
                   <CardFace card={item.card} compact />
                 ) : (
@@ -83,7 +83,7 @@ export function ShopScreen({ run, onBuy, onContinue }: ShopScreenProps) {
       <button
         type="button"
         onClick={onContinue}
-        className="mt-7 rounded-full border border-white/15 px-8 py-3 text-sm font-bold uppercase tracking-widest text-slate-200 transition hover:border-white/35 hover:bg-white/5"
+        className="mt-4 rounded-full border border-white/15 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-200 transition hover:border-white/35 hover:bg-white/5"
       >
         Continuar
       </button>

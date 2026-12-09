@@ -1,4 +1,4 @@
-import type { CombatEvent, HandRank, RoomType, Suit } from '@hearty22/deckbound-engine'
+import type { CombatEvent, HandRank, RoomType, RunEvent, Suit } from '@hearty22/deckbound-engine'
 
 export const HAND_LABELS: Record<HandRank, string> = {
   'high-card': 'Carta alta',
@@ -76,5 +76,39 @@ export function describeEvent(event: CombatEvent): {
       return { text: 'Te retiraste de la mesa.', tone: 'neutral' }
     case 'combat-lost':
       return { text: 'El mazo se vació.', tone: 'bad' }
+  }
+}
+
+export function describeRunEvent(event: RunEvent): {
+  text: string
+  tone: 'good' | 'bad' | 'neutral'
+} {
+  switch (event.type) {
+    case 'run-started':
+      return { text: 'La run empezó.', tone: 'neutral' }
+    case 'room-entered':
+      return { text: `Entraste a ${event.roomName}.`, tone: 'neutral' }
+    case 'shop-entered':
+      return { text: 'Abriste la tienda.', tone: 'neutral' }
+    case 'item-bought':
+      return { text: 'Compraste un ítem.', tone: 'good' }
+    case 'reward-claimed':
+      return { text: 'Reclamaste una carta.', tone: 'good' }
+    case 'reward-skipped':
+      return { text: 'Salteaste la recompensa.', tone: 'neutral' }
+    case 'rest-used':
+      return { text: `Descansaste: +${event.healed} cartas.`, tone: 'good' }
+    case 'combat-won':
+      return { text: `Ganaste ${event.rewardChips} fichas.`, tone: 'good' }
+    case 'combat-retreated':
+      return { text: 'Te retiraste del combate.', tone: 'neutral' }
+    case 'room-chosen':
+      return { text: 'Elegiste la próxima sala.', tone: 'neutral' }
+    case 'event-resolved':
+      return { text: 'Resolviste un evento.', tone: 'neutral' }
+    case 'run-won':
+      return { text: 'Acto completado.', tone: 'good' }
+    case 'run-lost':
+      return { text: 'La run terminó.', tone: 'bad' }
   }
 }

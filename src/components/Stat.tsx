@@ -15,9 +15,9 @@ interface StatProps {
 
 export function Stat({ label, value, tone = 'muted' }: StatProps) {
   return (
-    <div className="rounded-xl border border-white/10 bg-black/25 px-4 py-3">
-      <p className="font-pixel text-[9px] uppercase tracking-[0.2em] text-slate-500">{label}</p>
-      <p className={`mt-1 text-xl font-black ${TONE_CLASSES[tone]}`}>{value}</p>
+    <div className="rounded-lg border border-white/10 bg-black/25 px-2 py-1.5">
+      <p className="font-pixel text-[8px] uppercase tracking-[0.15em] text-slate-500">{label}</p>
+      <p className={`mt-0.5 text-base font-black ${TONE_CLASSES[tone]}`}>{value}</p>
     </div>
   )
 }

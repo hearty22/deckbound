@@ -53,16 +53,16 @@ export function SubmitScore({ run, actions }: SubmitScoreProps) {
   }
 
   return (
-    <section className="rounded-2xl border border-amber-200/15 bg-amber-200/5 p-6 sm:p-8">
+    <section className="rounded-xl border border-amber-200/15 bg-amber-200/5 p-4">
       <p className="font-pixel text-[10px] tracking-[0.2em] text-amber-200/70">LEADERBOARD</p>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+      <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-3xl font-black">Guardá tu puntaje</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-0.5 text-xs text-slate-400">
             La API reproduce tu run con el mismo motor antes de aceptar el puntaje.
           </p>
         </div>
-        <p className="text-4xl font-black text-amber-300">{score}</p>
+        <p className="text-3xl font-black text-amber-300">{score}</p>
       </div>
 
       {!apiConfigured ? (
@@ -70,7 +70,7 @@ export function SubmitScore({ run, actions }: SubmitScoreProps) {
           Leaderboard no configurado. Falta `VITE_API_URL` en el build.
         </p>
       ) : (
-        <div className="mt-5 flex flex-wrap items-end gap-3">
+        <div className="mt-3 flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1 text-sm text-slate-300">
             Nickname
             <input
@@ -79,14 +79,14 @@ export function SubmitScore({ run, actions }: SubmitScoreProps) {
               maxLength={24}
               disabled={status === 'success'}
               placeholder="tu-nickname"
-              className="rounded-xl border border-white/15 bg-black/40 px-4 py-2 text-[#f5efe6] outline-none focus:border-amber-300 disabled:opacity-50"
+              className="rounded-lg border border-white/15 bg-black/40 px-3 py-1.5 text-sm text-[#f5efe6] outline-none focus:border-amber-300 disabled:opacity-50"
             />
           </label>
           <button
             type="button"
             onClick={handleSubmit}
             disabled={status === 'loading' || status === 'success' || nickname.trim().length < 2}
-            className="rounded-full bg-amber-300 px-6 py-2.5 text-sm font-bold uppercase tracking-widest text-black transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full bg-amber-300 px-4 py-2 text-xs font-bold uppercase tracking-widest text-black transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {status === 'loading'
               ? 'Guardando...'

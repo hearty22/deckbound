@@ -11,14 +11,14 @@ interface RewardScreenProps {
 
 export function RewardScreen({ rewards, onClaim, onSkip }: RewardScreenProps) {
   return (
-    <section className="rounded-2xl border border-white/10 bg-black/30 p-6 text-center sm:p-8">
+    <section className="rounded-xl border border-white/10 bg-black/30 p-4 text-center">
       <p className="font-pixel text-[10px] tracking-[0.2em] text-amber-200/70">RECOMPENSA</p>
-      <h2 className="mt-2 text-4xl font-black">Elegí una carta</h2>
-      <p className="mx-auto mt-3 max-w-xl text-slate-300">
+      <h2 className="mt-1 text-3xl font-black">Elegí una carta</h2>
+      <p className="mx-auto mt-2 max-w-xl text-sm text-slate-300">
         La carta se agrega a tu mazo. Podés saltarla si no te sirve.
       </p>
 
-      <div className="mt-8 flex flex-wrap justify-center gap-5">
+      <div className="mt-5 flex flex-wrap justify-center gap-3">
         {rewards.map((reward) => (
           <button
             key={reward.id}
@@ -40,7 +40,7 @@ export function RewardScreen({ rewards, onClaim, onSkip }: RewardScreenProps) {
       <button
         type="button"
         onClick={onSkip}
-        className="mt-8 rounded-full border border-white/15 px-8 py-3 text-sm font-bold uppercase tracking-widest text-slate-200 transition hover:border-white/35 hover:bg-white/5"
+        className="mt-5 rounded-full border border-white/15 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-200 transition hover:border-white/35 hover:bg-white/5"
       >
         Saltar recompensa
       </button>

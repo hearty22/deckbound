@@ -12,23 +12,23 @@ export function CardFace({ card, selected = false, compact = false }: CardFacePr
   return (
     <div
       className={[
-        'relative flex flex-col justify-between rounded-xl border-2 text-left',
-        compact ? 'h-24 w-16 p-2' : 'h-36 w-24 p-3',
+        'relative flex flex-col justify-between rounded-lg border-2 text-left',
+        compact ? 'h-20 w-14 p-1.5' : 'h-20 w-14 p-1.5 sm:h-28 sm:w-20 sm:p-2',
         selected
-          ? 'border-amber-300 bg-[#20252c] shadow-[0_0_28px_rgba(251,191,36,0.28)]'
+          ? 'border-amber-300 bg-[#20252c] shadow-[0_0_18px_rgba(251,191,36,0.22)]'
           : 'border-white/10 bg-[#141a21]',
       ].join(' ')}
     >
       <div className="flex w-full items-start justify-between">
         <span
-          className={`font-black leading-none ${compact ? 'text-xl' : 'text-3xl'} ${SUIT_COLORS[card.suit]}`}
+          className={`font-black leading-none ${compact ? 'text-lg' : 'text-lg sm:text-2xl'} ${SUIT_COLORS[card.suit]}`}
         >
           {card.rank}
         </span>
         <span className="font-pixel text-[9px] text-slate-500">{cardChips(card)}</span>
       </div>
       <span
-        className={`self-end leading-none ${compact ? 'text-2xl' : 'text-4xl'} ${SUIT_COLORS[card.suit]}`}
+        className={`self-end leading-none ${compact ? 'text-xl' : 'text-xl sm:text-3xl'} ${SUIT_COLORS[card.suit]}`}
       >
         {SUIT_SYMBOLS[card.suit]}
       </span>

@@ -10,7 +10,6 @@ import {
 import { HAND_LABELS } from '../lib/labels'
 import { CardView } from './CardView'
 import { EnemyPanel } from './EnemyPanel'
-import { GameLog } from './GameLog'
 import { Stat } from './Stat'
 
 interface CombatScreenProps {
@@ -53,26 +52,26 @@ export function CombatScreen({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <EnemyPanel enemy={combat.enemy} hp={combat.enemyHp} />
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-4 gap-2">
         <Stat label="Manos" value={combat.handsLeft} tone="gold" />
         <Stat label="Descartes" value={combat.discardsLeft} tone="gold" />
         <Stat label="Mazo" value={combat.deck.length} />
         <Stat label="Fichas" value={run.chips} tone="gold" />
       </div>
 
-      <section className="rounded-2xl border border-white/10 bg-black/25 p-5">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <section className="rounded-2xl border border-white/10 bg-black/25 p-3 sm:p-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="font-pixel text-[10px] tracking-[0.2em] text-amber-200/70">TU MANO</p>
             <p className="mt-1 text-sm text-slate-400">
               Elegí hasta cinco cartas. El mazo es tu vida: si se vacía, perdés.
             </p>
           </div>
-          <p className="font-pixel text-[10px] tracking-[0.2em] text-slate-500">
-            {selectedCards.length} / 5 SELECCIONADAS
+          <p className="font-pixel text-[9px] tracking-[0.2em] text-slate-500">
+            {selectedCards.length} / 5
           </p>
         </div>
 
@@ -81,7 +80,7 @@ export function CombatScreen({
             No te quedan cartas en la mano.
           </p>
         ) : (
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <div className="mt-4 flex flex-wrap justify-center gap-1.5 sm:gap-2">
             {combat.hand.map((card) => (
               <CardView
                 key={card.id}
@@ -93,7 +92,7 @@ export function CombatScreen({
           </div>
         )}
 
-        <div className="mt-5 rounded-xl border border-white/10 bg-black/30 p-4">
+        <div className="mt-4 rounded-xl border border-white/10 bg-black/30 p-3">
           {preview ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -105,7 +104,7 @@ export function CombatScreen({
               </div>
               <div className="text-right">
                 <p className="font-pixel text-[9px] tracking-[0.2em] text-slate-500">DAÑO</p>
-                <p className="text-4xl font-black text-rose-300">{preview.score.damage}</p>
+                <p className="text-3xl font-black text-rose-300">{preview.score.damage}</p>
                 {preview.score.weakCards > 0 && (
                   <p className="text-xs text-amber-200">
                     +{preview.score.weakCards} mult por debilidad
@@ -120,12 +119,12 @@ export function CombatScreen({
           )}
         </div>
 
-        <div className="mt-5 flex flex-wrap justify-center gap-3">
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
           <button
             type="button"
             onClick={onPlay}
             disabled={selectedCards.length === 0 || combat.handsLeft === 0}
-            className="rounded-full bg-amber-300 px-7 py-3 text-sm font-bold uppercase tracking-widest text-black transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full bg-amber-300 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Jugar mano
           </button>
@@ -133,14 +132,14 @@ export function CombatScreen({
             type="button"
             onClick={onDiscard}
             disabled={selectedCards.length === 0 || combat.discardsLeft === 0}
-            className="rounded-full border border-white/15 px-7 py-3 text-sm font-bold uppercase tracking-widest text-slate-200 transition hover:border-white/35 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full border border-white/15 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-200 transition hover:border-white/35 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Descartar
           </button>
           <button
             type="button"
             onClick={onRetreat}
-            className="rounded-full border border-rose-400/30 px-7 py-3 text-sm font-bold uppercase tracking-widest text-rose-200 transition hover:border-rose-300/60 hover:bg-rose-400/10"
+            className="rounded-full border border-rose-400/30 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-rose-200 transition hover:border-rose-300/60 hover:bg-rose-400/10"
           >
             Retirarse
           </button>
@@ -152,8 +151,6 @@ export function CombatScreen({
           </p>
         )}
       </section>
-
-      <GameLog events={combat.events} />
     </div>
   )
 }

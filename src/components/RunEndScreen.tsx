@@ -23,29 +23,29 @@ export function RunEndScreen({ run, onNewRun }: RunEndScreenProps) {
         : 'El combate terminó antes de que pudieras cerrarlo.'
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-black/30 p-8 text-center sm:p-12">
+    <section className="rounded-xl border border-white/10 bg-black/30 p-4 text-center sm:p-6">
       <p className="font-pixel text-xs tracking-[0.25em] text-amber-200/70">
         {won ? 'ACTO COMPLETADO' : 'RUN PERDIDA'}
       </p>
-      <h2 className="mt-3 text-5xl font-black leading-none sm:text-6xl">{title}</h2>
-      <p className="mx-auto mt-4 max-w-xl text-slate-300">{body}</p>
+      <h2 className="mt-2 text-4xl font-black leading-none sm:text-5xl">{title}</h2>
+      <p className="mx-auto mt-2 max-w-xl text-sm text-slate-300">{body}</p>
 
-      <div className="mx-auto mt-8 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-white/10 bg-black/30 p-4">
+      <div className="mx-auto mt-5 grid max-w-xl grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3">
           <p className="font-pixel text-[9px] tracking-widest text-slate-500">FICHAS</p>
-          <p className="mt-1 text-2xl font-black text-amber-300">{run.chips}</p>
+          <p className="mt-0.5 text-xl font-black text-amber-300">{run.chips}</p>
         </div>
-        <div className="rounded-xl border border-white/10 bg-black/30 p-4">
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3">
           <p className="font-pixel text-[9px] tracking-widest text-slate-500">GANADAS</p>
-          <p className="mt-1 text-2xl font-black text-amber-300">{run.totalChipsEarned}</p>
+          <p className="mt-0.5 text-xl font-black text-amber-300">{run.totalChipsEarned}</p>
         </div>
-        <div className="rounded-xl border border-white/10 bg-black/30 p-4">
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3">
           <p className="font-pixel text-[9px] tracking-widest text-slate-500">CARTAS</p>
-          <p className="mt-1 text-2xl font-black text-slate-200">{run.deck.length}</p>
+          <p className="mt-0.5 text-xl font-black text-slate-200">{run.deck.length}</p>
         </div>
-        <div className="rounded-xl border border-white/10 bg-black/30 p-4">
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3">
           <p className="font-pixel text-[9px] tracking-widest text-slate-500">SALAS</p>
-          <p className="mt-1 text-2xl font-black text-slate-200">{run.clearedRoomIds.length}</p>
+          <p className="mt-0.5 text-xl font-black text-slate-200">{run.clearedRoomIds.length}</p>
         </div>
       </div>
 
@@ -54,7 +54,7 @@ export function RunEndScreen({ run, onNewRun }: RunEndScreenProps) {
       <button
         type="button"
         onClick={onNewRun}
-        className="mt-8 rounded-full bg-amber-300 px-8 py-3 text-sm font-bold uppercase tracking-widest text-black transition hover:bg-amber-200"
+        className="mt-5 rounded-full bg-amber-300 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition hover:bg-amber-200"
       >
         Nueva run
       </button>
