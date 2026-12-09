@@ -25,7 +25,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Deploy to Netlify
-        run: pnpm dlx netlify-cli@27.23.1 deploy --prod --dir=dist --no-build --message "Deploy ${{ github.sha }}"
+        run: pnpm dlx --package netlify-cli@27.23.1 netlify deploy --prod --dir=dist --no-build --message "Deploy ${{ github.sha }}"
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
