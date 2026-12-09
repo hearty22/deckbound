@@ -1,5 +1,7 @@
 # Deckbound
 
+[![CI](https://github.com/hearty22/deckbound/actions/workflows/ci.yml/badge.svg)](https://github.com/hearty22/deckbound/actions/workflows/ci.yml)
+
 Cliente web de **Deckbound**, un roguelite de póker donde el mazo es tu vida.
 
 Este repo consume el motor compartido desde GitHub:
