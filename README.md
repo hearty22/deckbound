@@ -45,7 +45,7 @@ Netlify usa `pnpm build` y publica `dist`.
 
 La run completa ya es jugable: mapa de 8 salas, combate con mazo como vida, recompensas después de cada combate, tienda con cartas, reliquias y curación, descanso y jefe. El balance está en una primera pasada.
 
-Al terminar, podés guardar el puntaje en el leaderboard. La API reproduce la run con el mismo motor antes de aceptarla.
+Al terminar, podés guardar el puntaje en el [leaderboard en vivo](https://deckbound-game.netlify.app). La API reproduce la run con el mismo motor antes de aceptarla.
 
 <p align="center">
   <img src="./docs/combat.png" alt="Pantalla de combate de Deckbound" width="360" />
