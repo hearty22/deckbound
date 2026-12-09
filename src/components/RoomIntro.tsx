@@ -28,7 +28,13 @@ export function RoomIntro({ room, onEnter }: RoomIntroProps) {
               .
             </p>
           ) : (
-            <p className="mt-4 text-slate-300">Una sala sin combate.</p>
+            <p className="mt-4 max-w-2xl text-slate-300">
+              {room.type === 'shop'
+                ? 'Una tienda con cartas, reliquias y un vendaje. Entrá para ver el inventario.'
+                : room.type === 'rest'
+                  ? 'Un respiro. Entrá para curarte una vez.'
+                  : 'Una sala sin combate.'}
+            </p>
           )}
         </div>
         <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-amber-200/20 bg-black/40 text-5xl text-amber-200/80">

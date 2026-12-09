@@ -9,7 +9,7 @@ Cliente web de **Deckbound**, un roguelite de póker donde el mazo es tu vida.
 Este repo consume el motor compartido desde GitHub:
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.2.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.3.1"
 ```
 
 ## Stack
@@ -42,9 +42,12 @@ Netlify usa `pnpm build` y publica `dist`.
 
 ## Estado
 
-La pantalla de combate ya es jugable: mapa de 8 salas, enemigo con HP y debilidad, mano de cartas, selección, proyección de daño, descartes, retirada y resultado. La tienda y el descanso son placeholders hasta la próxima fase.
+La run completa ya es jugable: mapa de 8 salas, combate con mazo como vida, recompensas después de cada combate, tienda con cartas, reliquias y curación, descanso y jefe. El balance está en una primera pasada.
 
-<img src="./docs/combat.png" alt="Pantalla de combate de Deckbound" width="560" />
+<p align="center">
+  <img src="./docs/combat.png" alt="Pantalla de combate de Deckbound" width="360" />
+  <img src="./docs/shop.png" alt="Tienda de Deckbound" width="360" />
+</p>
 
 ### Cómo se juega
 
@@ -53,7 +56,9 @@ La pantalla de combate ya es jugable: mapa de 8 salas, enemigo con HP y debilida
 3. Jugá la mano para dañar al enemigo.
 4. Si el enemigo sobrevive, ataca y descarta cartas de tu mazo.
 5. Si el mazo se vacía, perdés.
-6. Ganá fichas y avanzá hasta el jefe del acto.
+6. Elegí una recompensa después de ganar.
+7. Gastá fichas en la tienda o curate en el descanso.
+8. Avanzá hasta el jefe del acto.
 
 ## Documentación
 

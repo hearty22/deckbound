@@ -1,21 +1,27 @@
 import { useState } from 'react'
 import {
   advanceRoom,
+  buyShopItem,
+  claimReward,
   createRun,
   discardRunCards,
   getCurrentRoom,
   playRunHand,
   retreatRun,
+  skipReward,
   startRoom,
+  useRest,
   type RunState,
 } from '@hearty22/deckbound-engine'
 
 import { CombatScreen } from './components/CombatScreen'
 import { MapStrip } from './components/MapStrip'
+import { RestScreen } from './components/RestScreen'
 import { ResultOverlay } from './components/ResultOverlay'
+import { RewardScreen } from './components/RewardScreen'
 import { RoomIntro } from './components/RoomIntro'
-import { RoomScreen } from './components/RoomScreen'
 import { RunEndScreen } from './components/RunEndScreen'
+import { ShopScreen } from './components/ShopScreen'
 import { randomSeed } from './lib/seed'
 import type { CombatResult } from './lib/types'
 
@@ -127,6 +133,42 @@ function App() {
     }
   }
 
+  function handleBuy(itemId: string) {
+    setError(null)
+    try {
+      setRun(buyShopItem(run, itemId))
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo comprar el item.')
+    }
+  }
+
+  function handleRest() {
+    setError(null)
+    try {
+      setRun(useRest(run))
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo descansar.')
+    }
+  }
+
+  function handleClaimReward(rewardId: string) {
+    setError(null)
+    try {
+      setRun(claimReward(run, rewardId))
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo reclamar la recompensa.')
+    }
+  }
+
+  function handleSkipReward() {
+    setError(null)
+    try {
+      setRun(skipReward(run))
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo saltar la recompensa.')
+    }
+  }
+
   function handleNewRun() {
     setRun(createRun({ seed: randomSeed() }))
     setSelectedIds([])
@@ -192,14 +234,22 @@ function App() {
             onRetreat={handleRetreat}
             error={error}
           />
-        ) : currentRoom.type === 'shop' || currentRoom.type === 'rest' ? (
-          <RoomScreen room={currentRoom} onContinue={handleContinueRoom} />
+        ) : run.pendingReward ? (
+          <RewardScreen
+            rewards={run.pendingReward}
+            onClaim={handleClaimReward}
+            onSkip={handleSkipReward}
+          />
+        ) : run.shop ? (
+          <ShopScreen run={run} onBuy={handleBuy} onContinue={handleContinueRoom} />
+        ) : currentRoom.type === 'rest' && run.roomEntered ? (
+          <RestScreen run={run} onRest={handleRest} onContinue={handleContinueRoom} />
         ) : (
           <RoomIntro room={currentRoom} onEnter={handleEnterRoom} />
         )}
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-amber-100/15 pt-6 text-xs text-slate-500">
-          <p>Motor determinístico · Deckbound v0.2.0</p>
+          <p>Motor determinístico · Deckbound v0.3.1</p>
           <div className="flex gap-4">
             <a
               className="text-amber-200/70 hover:text-amber-100"
