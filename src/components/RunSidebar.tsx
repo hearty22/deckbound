@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  cardChips,
+  cardValue,
   rankValue,
   scoreRun,
   SUIT_SYMBOLS,
@@ -89,13 +89,13 @@ function DeckPanel({ run }: { run: RunState }) {
           <div
             key={card.id}
             className="flex h-11 flex-col items-center justify-center rounded-md border border-white/10 bg-black/30"
-            title={`${card.rank} de ${card.suit} · ${cardChips(card)} chips`}
+            title={`${card.rank} de ${card.suit} · ${cardValue(card)} puntos`}
           >
             <span className={`text-xs font-black leading-none ${SUIT_COLORS[card.suit]}`}>
               {card.rank}
               {SUIT_SYMBOLS[card.suit]}
             </span>
-            <span className="mt-0.5 text-[8px] leading-none text-slate-500">{cardChips(card)}</span>
+            <span className="mt-0.5 text-[8px] leading-none text-slate-500">{cardValue(card)}</span>
           </div>
         ))}
       </div>

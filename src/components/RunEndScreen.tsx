@@ -13,14 +13,14 @@ export function RunEndScreen({ run, onNewRun }: RunEndScreenProps) {
     ? 'La casa queda en pie'
     : deckEmpty
       ? 'El mazo se vació'
-      : 'Te quedaste sin manos'
+      : 'Te quedaste sin rondas'
   const body = won
     ? 'Sobreviviste al primer acto. El siguiente piso todavía no existe, pero el motor ya está listo para más contenido.'
     : deckEmpty
       ? 'Cada carta era poder y salud. El mazo se vació.'
       : bossRoom
-        ? 'The House aguantó tus últimas manos. La run termina en la mesa del jefe.'
-        : 'El combate terminó antes de que pudieras cerrarlo.'
+        ? 'The House aguantó tus últimas rondas. La run termina en la mesa del jefe.'
+        : 'El combate terminó antes de que pudieras cerrar la mesa.'
 
   return (
     <section className="rounded-xl border border-white/10 bg-black/30 p-4 text-center sm:p-6">

@@ -2,14 +2,14 @@
 
 [![CI](https://github.com/hearty22/deckbound/actions/workflows/ci.yml/badge.svg)](https://github.com/hearty22/deckbound/actions/workflows/ci.yml)
 
-Cliente web de **Deckbound**, un roguelite de póker donde el mazo es tu vida.
+Cliente web de **Deckbound**, un roguelite de blackjack donde el mazo es tu vida y tu shoe.
 
 **Demo:** [deckbound-game.vercel.app](https://deckbound-game.vercel.app)
 
 Este repo consume el motor compartido desde GitHub:
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.6.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.7.0"
 ```
 
 ## Stack

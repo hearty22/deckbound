@@ -176,8 +176,8 @@ importers:
   .:
     dependencies:
       '@hearty22/deckbound-engine':
-        specifier: github:hearty22/deckbound-engine#v0.6.0
-        version: https://codeload.github.com/hearty22/deckbound-engine/tar.gz/a298dda2169bd3a5eb94eed80157dc2192f2620a
+        specifier: github:hearty22/deckbound-engine#v0.7.0
+        version: https://codeload.github.com/hearty22/deckbound-engine/tar.gz/9eb40c142973e1564a60e6b23bf2d59ad05e9625
       '@react-three/fiber':
         specifier: ^9.8.2
         version: 9.8.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0)
@@ -291,9 +291,9 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@hearty22/deckbound-engine@https://codeload.github.com/hearty22/deckbound-engine/tar.gz/a298dda2169bd3a5eb94eed80157dc2192f2620a':
-    resolution: {gitHosted: true, integrity: sha512-l+2woEPpcxPkWp18/RGSX8wBJ6lJwrviIZ5ImpjRbUWKRZ2Oe0Wcp045Wxrr2mwJBaxgn9KXJTThnVB9ZTVBSg==, tarball: https://codeload.github.com/hearty22/deckbound-engine/tar.gz/a298dda2169bd3a5eb94eed80157dc2192f2620a}
-    version: 0.6.0
+  '@hearty22/deckbound-engine@https://codeload.github.com/hearty22/deckbound-engine/tar.gz/9eb40c142973e1564a60e6b23bf2d59ad05e9625':
+    resolution: {gitHosted: true, integrity: sha512-Ysa6NSXc40BLQjNqQk68ZpjUo3PiIIi5epmbCKpQaz3kQ+FfSo3QO/FRpz3nbm66qhIivYpoGbHr+0qA2o9xAw==, tarball: https://codeload.github.com/hearty22/deckbound-engine/tar.gz/9eb40c142973e1564a60e6b23bf2d59ad05e9625}
+    version: 0.7.0
     engines: {node: '>=22'}
 
   '@humanfs/core@0.19.2':
@@ -1276,7 +1276,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@hearty22/deckbound-engine@https://codeload.github.com/hearty22/deckbound-engine/tar.gz/a298dda2169bd3a5eb94eed80157dc2192f2620a': {}
+  '@hearty22/deckbound-engine@https://codeload.github.com/hearty22/deckbound-engine/tar.gz/9eb40c142973e1564a60e6b23bf2d59ad05e9625': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

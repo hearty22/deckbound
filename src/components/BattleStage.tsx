@@ -471,16 +471,17 @@ function useAnimation(combat: CombatState) {
       timers.push(window.setTimeout(callback, delay))
     }
 
-    const hand = fresh.find((event) => event.type === 'hand-played')
+    const wonRound = fresh.find((event) => event.type === 'round-won')
     const enemy = fresh.find((event) => event.type === 'enemy-attacked')
+    const busted = fresh.some((event) => event.type === 'player-busted')
     const phase = fresh.find((event) => event.type === 'boss-phase')
     const won = fresh.some((event) => event.type === 'combat-won')
     const lost = fresh.some((event) => event.type === 'combat-lost')
 
-    if (hand && hand.type === 'hand-played') {
+    if (wonRound && wonRound.type === 'round-won') {
       setPlayerAnimation('attack')
       setBossAnimation('hit')
-      setDamage({ value: hand.score.damage, key: Date.now() })
+      setDamage({ value: wonRound.score.damage, key: Date.now() })
       later(720, () => {
         setPlayerAnimation(null)
         setBossAnimation(null)
@@ -488,23 +489,26 @@ function useAnimation(combat: CombatState) {
     }
 
     if (enemy) {
-      later(hand ? 900 : 0, () => {
+      later(wonRound ? 900 : 0, () => {
         setPlayerAnimation('hit')
         setBossAnimation('attack')
       })
-      later(hand ? 1650 : 760, () => {
+      later(wonRound ? 1650 : 760, () => {
         setPlayerAnimation(null)
         setBossAnimation(null)
       })
+    } else if (busted) {
+      setPlayerAnimation('hit')
+      later(760, () => setPlayerAnimation(null))
     }
 
     if (phase) {
-      later(hand ? 1700 : 0, () => setBossAnimation('phase'))
-      later(hand ? 2400 : 900, () => setBossAnimation(null))
+      later(wonRound ? 1700 : 0, () => setBossAnimation('phase'))
+      later(wonRound ? 2400 : 900, () => setBossAnimation(null))
     }
 
     if (won) {
-      later(hand ? 1100 : 0, () => {
+      later(wonRound ? 1100 : 0, () => {
         setPlayerAnimation(null)
         setBossAnimation('defeat')
       })
@@ -512,7 +516,7 @@ function useAnimation(combat: CombatState) {
     }
 
     if (lost) {
-      later(hand ? 1100 : 0, () => {
+      later(wonRound ? 1100 : 0, () => {
         setPlayerAnimation('defeat')
         setBossAnimation(null)
       })

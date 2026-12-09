@@ -1,16 +1,4 @@
-import type { CombatEvent, HandRank, RoomType, RunEvent, Suit } from '@hearty22/deckbound-engine'
-
-export const HAND_LABELS: Record<HandRank, string> = {
-  'high-card': 'Carta alta',
-  pair: 'Par',
-  'two-pair': 'Doble par',
-  'three-of-a-kind': 'Trío',
-  straight: 'Escalera',
-  flush: 'Color',
-  'full-house': 'Full',
-  'four-of-a-kind': 'Póker',
-  'straight-flush': 'Escalera de color',
-}
+import type { CombatEvent, RoomType, RunEvent, Suit } from '@hearty22/deckbound-engine'
 
 export const SUIT_COLORS: Record<Suit, string> = {
   hearts: 'text-rose-300',
@@ -55,19 +43,44 @@ export function describeEvent(event: CombatEvent): {
   switch (event.type) {
     case 'combat-started':
       return { text: 'La mesa está servida.', tone: 'neutral' }
-    case 'hand-played':
+    case 'card-hit':
+      return { text: `Pediste una carta. Total: ${event.total}.`, tone: 'neutral' }
+    case 'cards-mulliganed':
+      return { text: 'Cambiaste tu mano por dos cartas nuevas.', tone: 'neutral' }
+    case 'player-stood':
+      return { text: `Te plantaste con ${event.total}.`, tone: 'neutral' }
+    case 'player-doubled':
+      return { text: `Doblaste la apuesta. Total: ${event.total}.`, tone: 'good' }
+    case 'player-busted':
+      return { text: `Te pasaste de 21 con ${event.total}.`, tone: 'bad' }
+    case 'dealer-revealed':
+      return { text: `El dealer muestra su carta. Total: ${event.total}.`, tone: 'neutral' }
+    case 'dealer-hit':
+      return { text: `El dealer pide otra carta. Total: ${event.total}.`, tone: 'bad' }
+    case 'dealer-busted':
+      return { text: `El dealer se pasó con ${event.total}.`, tone: 'good' }
+    case 'round-won':
       return {
-        text: `Jugaste ${HAND_LABELS[event.handRank]} por ${event.score.damage} de daño.`,
+        text: `Ganaste la ronda ${event.playerTotal}-${event.dealerTotal} por ${event.score.damage} de daño${
+          event.critical ? ` con crítico x${event.score.critMultiplier}` : ''
+        }.`,
         tone: 'good',
       }
+    case 'round-pushed':
+      return {
+        text: `Empate ${event.playerTotal}-${event.dealerTotal}. Nadie ataca.`,
+        tone: 'neutral',
+      }
+    case 'round-lost':
+      return { text: `Perdiste la ronda ${event.playerTotal}-${event.dealerTotal}.`, tone: 'bad' }
     case 'enemy-attacked': {
       const armor = event.armorLost ?? 0
       const cards = cardsLabel(event.cardsLost.length)
       return {
         text:
           armor > 0
-            ? `El enemigo atacó. La armadura absorbió ${armor}. Perdiste ${cards}.`
-            : `El enemigo atacó. Perdiste ${cards}.`,
+            ? `El dealer atacó. La armadura absorbió ${armor}. Perdiste ${cards}.`
+            : `El dealer atacó. Perdiste ${cards}.`,
         tone: 'bad',
       }
     }
@@ -80,11 +93,6 @@ export function describeEvent(event: CombatEvent): {
       return { text: `El jefe recuperó ${event.amount} HP.`, tone: 'bad' }
     case 'deck-shuffled':
       return { text: 'La baraja se mezcló.', tone: 'neutral' }
-    case 'cards-discarded':
-      return {
-        text: `Descartaste ${cardsLabel(event.cardIds.length)}.`,
-        tone: 'neutral',
-      }
     case 'combat-won':
       return { text: 'Combate ganado.', tone: 'good' }
     case 'combat-retreated':

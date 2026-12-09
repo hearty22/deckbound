@@ -6,13 +6,19 @@ import {
   chooseRoom,
   claimReward,
   createRun,
-  discardRunCards,
+  double,
+  doubleRun,
   ENGINE_VERSION,
   getCurrentRoom,
-  playHand,
-  playRunHand,
+  hit,
+  hitRun,
+  mulligan,
+  mulliganRun,
+  nextRoundRun,
   retreatRun,
   skipReward,
+  stand,
+  standRun,
   startRoom,
   useRest,
   type CombatState,
@@ -40,6 +46,7 @@ import { randomSeed } from './lib/seed'
 import type { CombatResult } from './lib/types'
 
 type MobileTab = 'mesa' | 'mapa' | 'registro'
+type TableAction = 'hit' | 'stand' | 'double' | 'mulligan'
 
 interface ResolutionState {
   run: RunState
@@ -47,9 +54,11 @@ interface ResolutionState {
   result: CombatResult
 }
 
+const COMBAT_ACTIONS = { hit, stand, double, mulligan }
+const RUN_ACTIONS = { hit: hitRun, stand: standRun, double: doubleRun, mulligan: mulliganRun }
+
 function App() {
   const [run, setRun] = useState<RunState>(() => createRun({ seed: randomSeed() }))
-  const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [actions, setActions] = useState<RunAction[]>([])
   const [result, setResult] = useState<CombatResult | null>(null)
   const [showLeaderboard, setShowLeaderboard] = useState(false)
@@ -60,34 +69,19 @@ function App() {
 
   const currentRoom = getCurrentRoom(run)
 
-  function handleToggleCard(id: string) {
-    setError(null)
-    setSelectedIds((current) => {
-      if (current.includes(id)) {
-        return current.filter((item) => item !== id)
-      }
-      if (current.length >= 5) {
-        return current
-      }
-      return [...current, id]
-    })
-  }
-
-  function handlePlay() {
+  function handleTableAction(action: TableAction) {
     if (!run.currentCombat) {
       return
     }
     setError(null)
     try {
       const before = run.currentCombat
-      const preview = before ? playHand(before, selectedIds) : null
-      const next = playRunHand(run, selectedIds)
-      setActions((current) => [
-        ...current,
-        { type: 'play', cardIds: [...selectedIds] } satisfies RunAction,
-      ])
+      const preview = COMBAT_ACTIONS[action](before)
+      const next = RUN_ACTIONS[action](run)
 
-      if (!next.currentCombat && preview) {
+      setActions((current) => [...current, { type: action } satisfies RunAction])
+
+      if (!next.currentCombat) {
         const actComplete = next.act > run.act
         const kind: CombatResult['kind'] =
           preview.status === 'lost'
@@ -108,29 +102,27 @@ function App() {
       }
 
       setRun(next)
-      setSelectedIds([])
       setLocked(true)
-      window.setTimeout(() => setLocked(false), 1900)
+
+      window.setTimeout(() => setLocked(false), action === 'mulligan' ? 450 : 1900)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'No se pudo jugar la mano.')
+      setError(cause instanceof Error ? cause.message : 'No se pudo jugar la mesa.')
     }
   }
 
-  function handleDiscard() {
+  function handleDeal() {
     if (!run.currentCombat) {
       return
     }
     setError(null)
     try {
-      const next = discardRunCards(run, selectedIds)
-      setActions((current) => [
-        ...current,
-        { type: 'discard', cardIds: [...selectedIds] } satisfies RunAction,
-      ])
+      const next = nextRoundRun(run)
+      setActions((current) => [...current, { type: 'deal' } satisfies RunAction])
       setRun(next)
-      setSelectedIds([])
+      setLocked(true)
+      window.setTimeout(() => setLocked(false), 450)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'No se pudieron descartar las cartas.')
+      setError(cause instanceof Error ? cause.message : 'No se pudo repartir la siguiente ronda.')
     }
   }
 
@@ -144,7 +136,6 @@ function App() {
       const next = retreatRun(run)
       setActions((current) => [...current, { type: 'retreat' } satisfies RunAction])
       setRun(next)
-      setSelectedIds([])
       setResult({
         kind: next.status === 'lost' ? 'lost' : 'retreated',
         enemyName: before.enemy.name,
@@ -161,7 +152,6 @@ function App() {
       const next = startRoom(run)
       setActions((current) => [...current, { type: 'enter' } satisfies RunAction])
       setRun(next)
-      setSelectedIds([])
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo entrar a la sala.')
     }
@@ -173,7 +163,6 @@ function App() {
       const next = chooseRoom(run, roomId)
       setActions((current) => [...current, { type: 'choose', roomId } satisfies RunAction])
       setRun(next)
-      setSelectedIds([])
       setMobileTab('mesa')
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo elegir la sala.')
@@ -197,7 +186,6 @@ function App() {
       const next = advanceRoom(run)
       setActions((current) => [...current, { type: 'advance' } satisfies RunAction])
       setRun(next)
-      setSelectedIds([])
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo avanzar.')
     }
@@ -255,7 +243,6 @@ function App() {
 
   function handleNewRun() {
     setRun(createRun({ seed: randomSeed() }))
-    setSelectedIds([])
     setActions([])
     setResult(null)
     setResolution(null)
@@ -271,7 +258,7 @@ function App() {
         <header className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-amber-100/15 pb-2">
           <div className="flex items-baseline gap-2">
             <p className="font-pixel text-[7px] tracking-[0.3em] text-amber-200/60">
-              POKER ROGUELITE
+              BLACKJACK ROGUELITE
             </p>
             <h1 className="font-pixel py-0.5 text-2xl leading-tight text-[#f5efe6] sm:text-3xl">
               DECK<span className="text-rose-500">BOUND</span>
@@ -352,10 +339,11 @@ function App() {
               <CombatScreen
                 run={run}
                 combat={run.currentCombat}
-                selectedIds={selectedIds}
-                onToggleCard={handleToggleCard}
-                onPlay={handlePlay}
-                onDiscard={handleDiscard}
+                onHit={() => handleTableAction('hit')}
+                onStand={() => handleTableAction('stand')}
+                onDouble={() => handleTableAction('double')}
+                onMulligan={() => handleTableAction('mulligan')}
+                onDeal={handleDeal}
                 onRetreat={handleRetreat}
                 error={error}
                 locked={locked}
