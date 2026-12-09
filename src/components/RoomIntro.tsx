@@ -1,4 +1,4 @@
-import { SUIT_SYMBOLS, getEnemy, type Room } from '@hearty22/deckbound-engine'
+import { SUIT_SYMBOLS, getEnemy, getEvent, type Room } from '@hearty22/deckbound-engine'
 
 import { cardsLabel, ROOM_ICONS, ROOM_LABELS, SUIT_COLORS, SUIT_NAMES } from '../lib/labels'
 
@@ -9,6 +9,7 @@ interface RoomIntroProps {
 
 export function RoomIntro({ room, onEnter }: RoomIntroProps) {
   const enemy = room.enemyId ? getEnemy(room.enemyId) : null
+  const event = room.type === 'event' && room.eventId ? getEvent(room.eventId) : null
 
   return (
     <section className="rounded-2xl border border-white/10 bg-black/30 p-6 sm:p-8">
@@ -27,6 +28,11 @@ export function RoomIntro({ room, onEnter }: RoomIntroProps) {
               </span>
               .
             </p>
+          ) : event ? (
+            <div className="mt-4 max-w-2xl text-slate-300">
+              <p className="text-lg font-bold text-[#f5efe6]">{event.title}</p>
+              <p className="mt-2">{event.body}</p>
+            </div>
           ) : (
             <p className="mt-4 max-w-2xl text-slate-300">
               {room.type === 'shop'

@@ -2,9 +2,12 @@ import { useState } from 'react'
 import {
   advanceRoom,
   buyShopItem,
+  chooseEventOption,
+  chooseRoom,
   claimReward,
   createRun,
   discardRunCards,
+  ENGINE_VERSION,
   getCurrentRoom,
   playRunHand,
   retreatRun,
@@ -16,11 +19,13 @@ import {
 } from '@hearty22/deckbound-engine'
 
 import { CombatScreen } from './components/CombatScreen'
+import { EventScreen } from './components/EventScreen'
 import { LeaderboardOverlay } from './components/LeaderboardOverlay'
 import { MapStrip } from './components/MapStrip'
 import { RestScreen } from './components/RestScreen'
 import { ResultOverlay } from './components/ResultOverlay'
 import { RewardScreen } from './components/RewardScreen'
+import { RoomChoice } from './components/RoomChoice'
 import { RoomIntro } from './components/RoomIntro'
 import { RunEndScreen } from './components/RunEndScreen'
 import { ShopScreen } from './components/ShopScreen'
@@ -140,6 +145,29 @@ function App() {
     }
   }
 
+  function handleChooseRoom(roomId: string) {
+    setError(null)
+    try {
+      const next = chooseRoom(run, roomId)
+      setActions((current) => [...current, { type: 'choose', roomId } satisfies RunAction])
+      setRun(next)
+      setSelectedIds([])
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo elegir la sala.')
+    }
+  }
+
+  function handleEventOption(optionId: string) {
+    setError(null)
+    try {
+      const next = chooseEventOption(run, optionId)
+      setActions((current) => [...current, { type: 'event', optionId } satisfies RunAction])
+      setRun(next)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo resolver el evento.')
+    }
+  }
+
   function handleContinueRoom() {
     setError(null)
     try {
@@ -245,7 +273,7 @@ function App() {
           </div>
         </header>
 
-        <MapStrip run={run} />
+        <MapStrip run={run} onChoose={handleChooseRoom} />
 
         {error && !run.currentCombat && (
           <div
@@ -278,6 +306,10 @@ function App() {
             onClaim={handleClaimReward}
             onSkip={handleSkipReward}
           />
+        ) : run.currentEvent ? (
+          <EventScreen run={run} onChoose={handleEventOption} onContinue={handleContinueRoom} />
+        ) : run.pendingChoice ? (
+          <RoomChoice run={run} onChoose={handleChooseRoom} />
         ) : run.shop ? (
           <ShopScreen run={run} onBuy={handleBuy} onContinue={handleContinueRoom} />
         ) : currentRoom.type === 'rest' && run.roomEntered ? (
@@ -287,7 +319,7 @@ function App() {
         )}
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-amber-100/15 pt-6 text-xs text-slate-500">
-          <p>Motor determinístico · Deckbound v0.4.0</p>
+          <p>Motor determinístico · Deckbound v{ENGINE_VERSION}</p>
           <div className="flex gap-4">
             <a
               className="text-amber-200/70 hover:text-amber-100"

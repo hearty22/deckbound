@@ -31,6 +31,7 @@ export const ROOM_LABELS: Record<RoomType, string> = {
   elite: 'Élite',
   shop: 'Tienda',
   rest: 'Descanso',
+  event: 'Evento',
   boss: 'Jefe',
 }
 
@@ -39,6 +40,7 @@ export const ROOM_ICONS: Record<RoomType, string> = {
   elite: '♦',
   shop: '$',
   rest: '♥',
+  event: '?',
   boss: '♛',
 }
 
