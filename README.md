@@ -4,7 +4,7 @@
 
 Cliente web de **Deckbound**, un roguelite de póker donde el mazo es tu vida.
 
-**Demo:** [deckbound-game.netlify.app](https://deckbound-game.netlify.app)
+**Demo:** [deckbound-game.vercel.app](https://deckbound-game.vercel.app)
 
 Este repo consume el motor compartido desde GitHub:
 
@@ -39,13 +39,13 @@ pnpm lint
 pnpm build
 ```
 
-Netlify usa `pnpm build` y publica `dist`.
+Vercel usa `pnpm build` y publica `dist`.
 
 ## Estado
 
 La run completa ya es jugable: mapa ramificado de 9 pisos, combate con mazo como vida, recompensas después de cada combate, tienda con cartas, reliquias y curación, descanso, eventos con decisiones y jefe. El balance está en una primera pasada.
 
-Al terminar, podés guardar el puntaje en el [leaderboard en vivo](https://deckbound-game.netlify.app). La API reproduce la run con el mismo motor antes de aceptarla.
+Al terminar, podés guardar el puntaje en el [leaderboard en vivo](https://deckbound-game.vercel.app). La API reproduce la run con el mismo motor antes de aceptarla.
 
 <p align="center">
   <img src="./docs/combat.png" alt="Pantalla de combate de Deckbound" width="360" />
