@@ -75,19 +75,18 @@ function App() {
 
       if (!next.currentCombat) {
         const lastEvent = next.events.at(-1)
+        const actComplete = next.act > run.act
         const kind: CombatResult['kind'] =
           next.status === 'lost'
             ? 'lost'
-            : next.status === 'won'
+            : next.status === 'won' || actComplete || lastEvent?.type === 'combat-won'
               ? 'won'
-              : lastEvent?.type === 'combat-won'
-                ? 'won'
-                : 'retreated'
+              : 'retreated'
         setResult({
           kind,
           enemyName: before.enemy.name,
           reward: kind === 'won' ? before.enemy.rewardChips : 0,
-          actComplete: next.act > run.act,
+          actComplete,
         })
       }
 
