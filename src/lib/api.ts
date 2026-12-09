@@ -40,6 +40,7 @@ export interface LeaderboardEntry {
   nickname: string
   score: number
   status: string
+  act: number
   roomsCleared: number
   deckSize: number
   relics: number

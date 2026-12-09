@@ -60,11 +60,26 @@ export function describeEvent(event: CombatEvent): {
         text: `Jugaste ${HAND_LABELS[event.handRank]} por ${event.score.damage} de daño.`,
         tone: 'good',
       }
-    case 'enemy-attacked':
+    case 'enemy-attacked': {
+      const armor = event.armorLost ?? 0
+      const cards = cardsLabel(event.cardsLost.length)
       return {
-        text: `El enemigo atacó. Perdiste ${cardsLabel(event.cardsLost.length)}.`,
+        text:
+          armor > 0
+            ? `El enemigo atacó. La armadura absorbió ${armor}. Perdiste ${cards}.`
+            : `El enemigo atacó. Perdiste ${cards}.`,
         tone: 'bad',
       }
+    }
+    case 'boss-phase':
+      return {
+        text: `${event.name}: el jefe activa ${event.modifiers.join(', ') || 'una nueva fase'}.`,
+        tone: 'bad',
+      }
+    case 'enemy-healed':
+      return { text: `El jefe recuperó ${event.amount} HP.`, tone: 'bad' }
+    case 'deck-shuffled':
+      return { text: 'La baraja se mezcló.', tone: 'neutral' }
     case 'cards-discarded':
       return {
         text: `Descartaste ${cardsLabel(event.cardIds.length)}.`,
@@ -106,6 +121,8 @@ export function describeRunEvent(event: RunEvent): {
       return { text: 'Elegiste la próxima sala.', tone: 'neutral' }
     case 'event-resolved':
       return { text: 'Resolviste un evento.', tone: 'neutral' }
+    case 'act-completed':
+      return { text: `Acto ${event.act} completado.`, tone: 'good' }
     case 'run-won':
       return { text: 'Acto completado.', tone: 'good' }
     case 'run-lost':

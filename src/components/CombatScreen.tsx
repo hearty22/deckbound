@@ -9,7 +9,11 @@ import {
 
 import { HAND_LABELS } from '../lib/labels'
 import { CardView } from './CardView'
-import { EnemyPanel } from './EnemyPanel'
+import { lazy, Suspense } from 'react'
+
+const BattleStage = lazy(() =>
+  import('./BattleStage').then((module) => ({ default: module.BattleStage })),
+)
 import { Stat } from './Stat'
 
 interface CombatScreenProps {
@@ -53,7 +57,15 @@ export function CombatScreen({
 
   return (
     <div className="space-y-3">
-      <EnemyPanel enemy={combat.enemy} hp={combat.enemyHp} />
+      <Suspense
+        fallback={
+          <div className="flex h-[190px] items-center justify-center rounded-xl border border-white/10 bg-black/30 text-xs text-slate-500 sm:h-[240px]">
+            Cargando mesa…
+          </div>
+        }
+      >
+        <BattleStage run={run} combat={combat} />
+      </Suspense>
 
       <div className="grid grid-cols-4 gap-2">
         <Stat label="Manos" value={combat.handsLeft} tone="gold" />

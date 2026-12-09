@@ -19,7 +19,7 @@ export function RestScreen({ run, onRest, onContinue }: RestScreenProps) {
       <p className="mx-auto mt-2 max-w-xl text-sm text-slate-300">
         {run.restUsed
           ? 'Ya descansaste en esta sala. Sumaste cartas a tu mazo.'
-          : 'Un respiro antes del próximo combate. Podés curarte una vez: agregás 3 cartas a tu mazo.'}
+          : 'Un respiro antes del próximo combate. Podés curarte una vez: agregás 3 cartas a tu mazo y 1 de armadura.'}
       </p>
 
       <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -29,7 +29,7 @@ export function RestScreen({ run, onRest, onContinue }: RestScreenProps) {
             onClick={onRest}
             className="rounded-full bg-emerald-300 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition hover:bg-emerald-200"
           >
-            Curar 3 cartas
+            Curar 3 cartas + 1 armadura
           </button>
         )}
         <button

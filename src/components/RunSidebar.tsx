@@ -108,10 +108,12 @@ function RunPanel({ run }: { run: RunState }) {
   const score = scoreRun(run)
 
   const rows = [
+    ['Acto', String(run.act)],
     ['Piso', room?.row !== undefined ? `${room.row + 1} / 9` : '—'],
     ['Sala', room?.name ?? '—'],
     ['Fichas', String(run.chips)],
     ['Cartas', String(run.deck.length)],
+    ['Armadura', String(run.armor)],
     ['Reliquias', String(run.relics.length)],
     ['Puntaje', String(score.score)],
   ]

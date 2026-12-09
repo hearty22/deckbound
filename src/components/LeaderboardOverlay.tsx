@@ -64,7 +64,8 @@ export function LeaderboardOverlay({ onClose }: LeaderboardOverlayProps) {
                 <div className="min-w-0">
                   <p className="truncate font-bold">{entry.nickname}</p>
                   <p className="text-xs text-slate-500">
-                    {entry.roomsCleared} salas · {entry.deckSize} cartas · {entry.relics} reliquias
+                    Acto {entry.act} · {entry.roomsCleared} salas · {entry.deckSize} cartas ·{' '}
+                    {entry.relics} reliquias
                   </p>
                 </div>
                 <div className="text-right">

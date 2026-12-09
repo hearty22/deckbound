@@ -20,3 +20,55 @@ body {
 button {
   font: inherit;
 }
+
+@keyframes damage-float {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) scale(1);
+  }
+}
+
+.damage-float {
+  animation: damage-float 700ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .damage-float {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@keyframes stage-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+.stage-hit {
+  animation: stage-shake 260ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-hit {
+    animation: none;
+  }
+}

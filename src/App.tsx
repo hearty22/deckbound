@@ -87,7 +87,7 @@ function App() {
           kind,
           enemyName: before.enemy.name,
           reward: kind === 'won' ? before.enemy.rewardChips : 0,
-          actComplete: next.status === 'won',
+          actComplete: next.act > run.act,
         })
       }
 
@@ -263,7 +263,7 @@ function App() {
               {run.deck.length} cartas
             </span>
             <span className="rounded-full border border-white/10 px-2 py-0.5">
-              P{(currentRoom.row ?? 0) + 1}
+              Acto {run.act} · P{(currentRoom.row ?? 0) + 1}
             </span>
           </div>
 

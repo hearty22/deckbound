@@ -9,7 +9,7 @@ Cliente web de **Deckbound**, un roguelite de póker donde el mazo es tu vida.
 Este repo consume el motor compartido desde GitHub:
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.5.2"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.6.0"
 ```
 
 ## Stack
@@ -51,7 +51,7 @@ vercel --prod
 
 ## Estado
 
-La run completa ya es jugable: mapa ramificado de 9 pisos, combate con mazo como vida, recompensas después de cada combate, tienda con cartas, reliquias y curación, descanso, eventos con decisiones y jefe. El balance está en una primera pasada.
+La run es infinita: mapa ramificado de 9 pisos por acto, jefes procedurales de 3 fases, mazo inicial de 24 cartas, armadura, escena 3D de jugador y jefe, recompensas, tienda, descanso y eventos. El balance está en una primera pasada.
 
 Al terminar, podés guardar el puntaje en el [leaderboard en vivo](https://deckbound-game.vercel.app). La API reproduce la run con el mismo motor antes de aceptarla.
 
@@ -65,12 +65,12 @@ Al terminar, podés guardar el puntaje en el [leaderboard en vivo](https://deckb
 1. Elegí una sala en el plano del acto.
 2. Entrá a la sala.
 3. Elegí hasta cinco cartas de la mano.
-4. Jugá la mano para dañar al enemigo.
-5. Si el enemigo sobrevive, ataca y descarta cartas de tu mazo.
+4. Jugá la mano para dañar al enemigo. La armadura enemiga absorbe daño primero.
+5. Si el enemigo sobrevive, ataca: tu armadura absorbe descartes antes que el mazo.
 6. Si el mazo se vacía, perdés.
 7. Elegí una recompensa después de ganar.
 8. Gastá fichas en la tienda, curate en el descanso o resolvé un evento.
-9. Avanzá hasta el jefe del acto.
+9. Al ganar el jefe, subí de acto y seguí la run.
 
 ## Leaderboard
 
