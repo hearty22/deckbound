@@ -82,7 +82,7 @@ Variables:
 VITE_API_URL=http://localhost:3001
 ```
 
-En producción, `.env.production` apunta a `https://deckbound-api.vercel.app`. El workflow de deploy construye con ese valor.
+En producción, Vercel inyecta `VITE_API_URL=https://deckbound-api.vercel.app` desde las variables del proyecto.
 
 ## Documentación
 
