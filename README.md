@@ -4,6 +4,8 @@
 
 Cliente web de **Deckbound**, un roguelite de póker donde el mazo es tu vida.
 
+**Demo:** [deckbound-game.netlify.app](https://deckbound-game.netlify.app)
+
 Este repo consume el motor compartido desde GitHub:
 
 ```json
