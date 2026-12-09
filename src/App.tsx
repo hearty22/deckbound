@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useCallback, useState } from 'react'
 import {
   advanceRoom,
   buyShopItem,
@@ -247,6 +247,12 @@ function App() {
     }
   }
 
+  const finishResolution = useCallback(() => {
+    if (!resolution) return
+    setResult(resolution.result)
+    setResolution(null)
+  }, [resolution])
+
   function handleNewRun() {
     setRun(createRun({ seed: randomSeed() }))
     setSelectedIds([])
@@ -334,10 +340,7 @@ function App() {
                   run={resolution.run}
                   combat={resolution.combat}
                   result={resolution.result}
-                  onDone={() => {
-                    setResult(resolution.result)
-                    setResolution(null)
-                  }}
+                  onDone={finishResolution}
                 />
               </Suspense>
             ) : run.status !== 'active' ? (
