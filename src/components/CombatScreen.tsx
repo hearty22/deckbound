@@ -25,6 +25,7 @@ interface CombatScreenProps {
   onRetreat: () => void
   error: string | null
   locked?: boolean
+  resolving?: boolean
 }
 
 const OUTCOME_LABELS = {
@@ -44,6 +45,7 @@ export function CombatScreen({
   onRetreat,
   error,
   locked = false,
+  resolving = false,
 }: CombatScreenProps) {
   const player = handValue(combat.hand)
   const dealer = handValue(combat.dealerHand)
@@ -186,7 +188,12 @@ export function CombatScreen({
         </div>
 
         <div className="mt-4 flex flex-wrap justify-center gap-2">
-          {roundResolved ? (
+          {resolving ? (
+            <div className="flex items-center gap-2 rounded-full border border-amber-200/30 bg-amber-200/10 px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-amber-200">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-amber-300" />
+              Resolviendo ronda…
+            </div>
+          ) : roundResolved ? (
             <button
               type="button"
               onClick={onDeal}

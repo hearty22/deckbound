@@ -9,7 +9,7 @@ Cliente web de **Deckbound**, un roguelite de blackjack donde el mazo es tu vida
 Este repo consume el motor compartido desde GitHub:
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.7.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.8.0"
 ```
 
 ## Stack

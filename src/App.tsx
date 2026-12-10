@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import {
   advanceRoom,
   buyShopItem,
@@ -15,6 +15,7 @@ import {
   mulligan,
   mulliganRun,
   nextRoundRun,
+  retreatCombat,
   retreatRun,
   skipReward,
   stand,
@@ -25,10 +26,6 @@ import {
   type RunAction,
   type RunState,
 } from '@hearty22/deckbound-engine'
-
-const CombatResolution = lazy(() =>
-  import('./components/CombatResolution').then((module) => ({ default: module.CombatResolution })),
-)
 import { CombatScreen } from './components/CombatScreen'
 import { EventScreen } from './components/EventScreen'
 import { LeaderboardOverlay } from './components/LeaderboardOverlay'
@@ -48,7 +45,7 @@ import type { CombatResult } from './lib/types'
 type MobileTab = 'mesa' | 'mapa' | 'registro'
 type TableAction = 'hit' | 'stand' | 'double' | 'mulligan'
 
-interface ResolutionState {
+interface CombatEnd {
   run: RunState
   combat: CombatState
   result: CombatResult
@@ -56,18 +53,34 @@ interface ResolutionState {
 
 const COMBAT_ACTIONS = { hit, stand, double, mulligan }
 const RUN_ACTIONS = { hit: hitRun, stand: standRun, double: doubleRun, mulligan: mulliganRun }
+const noop = () => {}
 
 function App() {
   const [run, setRun] = useState<RunState>(() => createRun({ seed: randomSeed() }))
   const [actions, setActions] = useState<RunAction[]>([])
-  const [result, setResult] = useState<CombatResult | null>(null)
+  const [combatEnd, setCombatEnd] = useState<CombatEnd | null>(null)
+  const [combatEndReady, setCombatEndReady] = useState(false)
   const [showLeaderboard, setShowLeaderboard] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [mobileTab, setMobileTab] = useState<MobileTab>('mesa')
-  const [resolution, setResolution] = useState<ResolutionState | null>(null)
   const [locked, setLocked] = useState(false)
+  const combatEndTimer = useRef<number | null>(null)
 
   const currentRoom = getCurrentRoom(run)
+
+  function clearCombatEndTimer() {
+    if (combatEndTimer.current !== null) {
+      window.clearTimeout(combatEndTimer.current)
+      combatEndTimer.current = null
+    }
+  }
+
+  function holdCombatEnd(snapshot: CombatEnd, delay: number) {
+    clearCombatEndTimer()
+    setCombatEnd(snapshot)
+    setCombatEndReady(false)
+    combatEndTimer.current = window.setTimeout(() => setCombatEndReady(true), delay)
+  }
 
   function handleTableAction(action: TableAction) {
     if (!run.currentCombat) {
@@ -89,21 +102,23 @@ function App() {
             : preview.status === 'won' || actComplete
               ? 'won'
               : 'retreated'
-        setResolution({
-          run,
-          combat: preview,
-          result: {
-            kind,
-            enemyName: before.enemy.name,
-            reward: kind === 'won' ? before.enemy.rewardChips : 0,
-            actComplete,
+        holdCombatEnd(
+          {
+            run,
+            combat: preview,
+            result: {
+              kind,
+              enemyName: before.enemy.name,
+              reward: kind === 'won' ? before.enemy.rewardChips : 0,
+              actComplete,
+            },
           },
-        })
+          2300,
+        )
       }
 
       setRun(next)
       setLocked(true)
-
       window.setTimeout(() => setLocked(false), action === 'mulligan' ? 450 : 1900)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo jugar la mesa.')
@@ -133,14 +148,22 @@ function App() {
     setError(null)
     try {
       const before = run.currentCombat
+      const preview = retreatCombat(before)
       const next = retreatRun(run)
       setActions((current) => [...current, { type: 'retreat' } satisfies RunAction])
+      holdCombatEnd(
+        {
+          run,
+          combat: preview,
+          result: {
+            kind: next.status === 'lost' ? 'lost' : 'retreated',
+            enemyName: before.enemy.name,
+            reward: 0,
+          },
+        },
+        700,
+      )
       setRun(next)
-      setResult({
-        kind: next.status === 'lost' ? 'lost' : 'retreated',
-        enemyName: before.enemy.name,
-        reward: 0,
-      })
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'No se pudo abandonar la mesa.')
     }
@@ -235,17 +258,18 @@ function App() {
     }
   }
 
-  const finishResolution = useCallback(() => {
-    if (!resolution) return
-    setResult(resolution.result)
-    setResolution(null)
-  }, [resolution])
+  const finishCombatEnd = useCallback(() => {
+    clearCombatEndTimer()
+    setCombatEnd(null)
+    setCombatEndReady(false)
+  }, [])
 
   function handleNewRun() {
+    clearCombatEndTimer()
     setRun(createRun({ seed: randomSeed() }))
     setActions([])
-    setResult(null)
-    setResolution(null)
+    setCombatEnd(null)
+    setCombatEndReady(false)
     setLocked(false)
     setError(null)
     setMobileTab('mesa')
@@ -315,21 +339,25 @@ function App() {
               </div>
             )}
 
-            {resolution ? (
-              <Suspense
-                fallback={
-                  <div className="flex h-[260px] items-center justify-center rounded-xl border border-white/10 bg-black/30 text-xs text-slate-500">
-                    Cargando resultado…
-                  </div>
-                }
-              >
-                <CombatResolution
-                  run={resolution.run}
-                  combat={resolution.combat}
-                  result={resolution.result}
-                  onDone={finishResolution}
+            {combatEnd ? (
+              <>
+                <CombatScreen
+                  run={combatEnd.run}
+                  combat={combatEnd.combat}
+                  onHit={noop}
+                  onStand={noop}
+                  onDouble={noop}
+                  onMulligan={noop}
+                  onDeal={noop}
+                  onRetreat={noop}
+                  error={null}
+                  locked
+                  resolving
                 />
-              </Suspense>
+                {combatEndReady && (
+                  <ResultOverlay result={combatEnd.result} onContinue={finishCombatEnd} />
+                )}
+              </>
             ) : run.status !== 'active' ? (
               <div className="space-y-3">
                 <RunEndScreen run={run} onNewRun={handleNewRun} />
@@ -414,7 +442,6 @@ function App() {
         </nav>
       </div>
 
-      {result && <ResultOverlay result={result} onContinue={() => setResult(null)} />}
       {showLeaderboard && <LeaderboardOverlay onClose={() => setShowLeaderboard(false)} />}
     </main>
   )

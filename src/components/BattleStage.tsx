@@ -18,7 +18,7 @@ function CameraRig() {
   const { camera } = useThree()
 
   useEffect(() => {
-    camera.lookAt(0.15, 0.85, -1.15)
+    camera.lookAt(0.15, 1, -1.15)
   }, [camera])
 
   return null
@@ -140,7 +140,9 @@ function BossModel({
     ref.current.position.x += (targetX - ref.current.position.x) * 0.18
     ref.current.rotation.z += ((defeated ? 1.35 : 0) - ref.current.rotation.z) * 0.08
     ref.current.rotation.x += ((defeated ? -0.3 : 0) - ref.current.rotation.x) * 0.08
-    const targetScale = defeated ? 1.1 : 1.45 + (phase - 1) * 0.08
+    const targetScale = defeated ? 1.1 : 1.4 + (phase - 1) * 0.06
+    const targetRotationY = attacking ? -0.45 : -0.33
+    ref.current.rotation.y += (targetRotationY - ref.current.rotation.y) * 0.12
     ref.current.scale.x += (targetScale - ref.current.scale.x) * 0.08
     ref.current.scale.y += (targetScale - ref.current.scale.y) * 0.08
     ref.current.scale.z += (targetScale - ref.current.scale.z) * 0.08
@@ -152,7 +154,7 @@ function BossModel({
   const glow = animation === 'phase' || phase >= 3 ? '#fbbf24' : accent
 
   return (
-    <group ref={ref} position={[0.55, 0, -1.95]} rotation={[0, 0.35, 0]} scale={1.45}>
+    <group ref={ref} position={[0.55, 0, -1.95]} rotation={[0, -0.33, 0]} scale={1.4}>
       <mesh position={[-0.22, 0.34, 0]}>
         <boxGeometry args={[0.22, 0.68, 0.26]} />
         <meshStandardMaterial color={dark} roughness={0.8} />
@@ -569,16 +571,18 @@ export function BattleStage({ run, combat }: { run: RunState; combat: CombatStat
             <p className="font-pixel text-[9px] tracking-[0.2em] text-amber-200/70">
               VOS · ACTO {run.act}
             </p>
-            <span className="text-[10px] text-slate-500">MAZO {run.deck.length}/24</span>
+            <span className="text-[10px] text-slate-400">VIDA · MAZO {combat.deck.length}/24</span>
           </div>
           <div className="mt-1 h-2 overflow-hidden rounded-full border border-white/10 bg-black/50">
             <div
               className="h-full rounded-full bg-gradient-to-r from-amber-600 to-amber-300 transition-all duration-500"
-              style={{ width: `${Math.min(100, (run.deck.length / 24) * 100)}%` }}
+              style={{ width: `${Math.max(0, Math.min(100, (combat.deck.length / 24) * 100))}%` }}
             />
           </div>
           <div className="mt-1.5 flex items-center gap-1">
-            <span className="text-[9px] uppercase tracking-wider text-slate-500">Armadura</span>
+            <span className="text-[9px] uppercase tracking-wider text-slate-500">
+              Armadura {combat.armor}/5
+            </span>
             {combat.armor > 0 ? (
               <span className="flex gap-0.5">
                 {Array.from({ length: combat.armor }, (_, index) => (
@@ -598,9 +602,14 @@ export function BattleStage({ run, combat }: { run: RunState; combat: CombatStat
         <div>
           <div className="flex items-baseline justify-between gap-2">
             <p className="truncate text-sm font-black text-paper">{combat.enemy.name}</p>
-            <span className="font-pixel text-[8px] tracking-wider text-rose-300">
-              FASE {combat.phase}
-            </span>
+            <div className="flex shrink-0 items-baseline gap-2">
+              <span className="text-[10px] font-bold text-rose-200">
+                {combat.enemyHp}/{combat.enemy.maxHp}
+              </span>
+              <span className="font-pixel text-[8px] tracking-wider text-rose-300">
+                FASE {combat.phase}
+              </span>
+            </div>
           </div>
           <div className="relative mt-1 h-3 overflow-hidden rounded-full border border-white/10 bg-black/50">
             <div
@@ -629,7 +638,7 @@ export function BattleStage({ run, combat }: { run: RunState; combat: CombatStat
           <Canvas
             key={canvasKey}
             dpr={[1, 1.25]}
-            camera={{ position: [1.5, 1.75, 4.2], fov: 38 }}
+            camera={{ position: [1.5, 2, 4.25], fov: 39 }}
             gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}
             className="h-[250px] w-full sm:h-[320px]"
             onCreated={handleCreated}
