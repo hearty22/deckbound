@@ -24,8 +24,8 @@ Deckbound mixes **blackjack with a roguelite deckbuilder**. You hit, stand, doub
 - **A living table**: armor cards, stakes, a 3D stage built with React Three Fiber and a live HUD.
 - **A leaderboard that cannot be cheated**: the API replays every run with the exact engine version before accepting a score.
 
-| Shop | Leaderboard |
-| --- | --- |
+| Shop                   | Leaderboard                          |
+| ---------------------- | ------------------------------------ |
 | ![Shop](docs/shop.png) | ![Leaderboard](docs/leaderboard.png) |
 
 ## How it plays
@@ -54,12 +54,12 @@ flowchart LR
 
 The engine is pure TypeScript with no DOM, React or Node dependencies, so the browser and the server execute exactly the same rules. The web client pins a versioned engine, and the API replays the submitted log before trusting a score.
 
-| Repository | What it does |
-| --- | --- |
-| [`deckbound`](https://github.com/hearty22/deckbound) | Web client: Vite, React 19, Tailwind CSS 4, React Three Fiber. This repo. |
+| Repository                                                         | What it does                                                                                           |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| [`deckbound`](https://github.com/hearty22/deckbound)               | Web client: Vite, React 19, Tailwind CSS 4, React Three Fiber. This repo.                              |
 | [`deckbound-engine`](https://github.com/hearty22/deckbound-engine) | Deterministic rules and content: cards, blackjack, combat, run, map, bosses, events, replay. 98 tests. |
-| [`deckbound-api`](https://github.com/hearty22/deckbound-api) | Fastify + Postgres API: sessions, run validation, leaderboard. 11 tests. |
-| [`deckbound-docs`](https://github.com/hearty22/deckbound-docs) | Game design, architecture, roadmap and decision records. |
+| [`deckbound-api`](https://github.com/hearty22/deckbound-api)       | Fastify + Postgres API: sessions, run validation, leaderboard. 11 tests.                               |
+| [`deckbound-docs`](https://github.com/hearty22/deckbound-docs)     | Game design, architecture, roadmap and decision records.                                               |
 
 ## Stack
 
